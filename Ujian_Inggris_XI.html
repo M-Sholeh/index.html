@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>Ujian Bahasa Inggris Kelas XI SMK</title>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: var(--primary);
+            margin: 0 0 10px 0;
+            font-size: 1.8rem;
+        }
+
+        .header p {
+            color: #64748b;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-success {
+            background-color: #16a34a;
+        }
+
+        .btn-success:hover {
+            background-color: #15803d;
+        }
+
+        .btn-secondary {
+            background-color: #475569;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background-color: #334155;
+        }
+
+        #quiz-section {
+            display: none;
+        }
+
+        .question-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .option-item {
+            margin-bottom: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .option-label input {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+
+        #result-section {
+            display: none;
+            text-align: center;
+        }
+
+        .score-box {
+            background: #f0fdf4;
+            border: 2px solid #22c55e;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .score-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #15803d;
+        }
+
+        .teacher-panel {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: #f1f5f9;
+        }
+
+        #warning-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .modal-content {
+            background: #dc2626;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onpaste="return false;">
+
+    <div id="warning-modal">
+        <div class="modal-content">
+            <h2>⚠️ Peringatan Terdeteksi!</h2>
+            <p>Anda terdeteksi meninggalkan halaman/pindah tab ujian. Tindakan ini dicatat oleh sistem!</p>
+            <button class="btn" style="background:white; color:#dc2626;" onclick="closeWarning()">Lanjutkan Ujian</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>ENGLISH FORMATIVE ASSESSMENT</h1>
+            <p>Class XI SMK | Analytical Exposition, Degrees of Comparison, Agreement & Disagreement</p>
+        </div>
+
+        <!-- FORM IDENTITAS SISWA -->
+        <div id="identity-section">
+            <div class="form-group">
+                <label for="student-name">Nama Lengkap Siswa:</label>
+                <input type="text" id="student-name" placeholder="Masukkan Nama Lengkap Anda" required autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="student-class">Kelas / Jurusan:</label>
+                <input type="text" id="student-class" placeholder="Contoh: XI TKJ 1 / XI AKL 2" required autocomplete="off">
+            </div>
+            <button class="btn" onclick="startQuiz()">Mulai Ujian Sekarang</button>
+
+            <!-- REKAP NILAI GURU -->
+            <div class="teacher-panel">
+                <button class="btn btn-secondary" onclick="accessTeacherPanel()">🔑 Rekap Nilai Guru (Panel Guru)</button>
+                <div id="recap-table-container" style="display:none; margin-top:20px;">
+                    <h3>📊 Data Rekap Nilai Seluruh Siswa</h3>
+                    <button class="btn btn-success" onclick="exportToCSV()" style="margin-bottom: 15px;">📥 Download Excel / CSV Rekap</button>
+                    <button class="btn btn-secondary" onclick="clearRecapData()" style="margin-bottom: 15px; background-color:#b91c1c;">🗑️ Hapus Semua Rekap</button>
+                    <div style="overflow-x:auto;">
+                        <table id="recap-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Waktu</th>
+                                    <th>Nama Siswa</th>
+                                    <th>Kelas</th>
+                                    <th>Nilai</th>
+                                    <th>Benar</th>
+                                    <th>Pindah Tab</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recap-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HALAMAN SOAL UJIAN -->
+        <div id="quiz-section">
+            <div style="background: #f1f5f9; padding: 12px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div><strong>Peserta:</strong> <span id="display-student-info"></span></div>
+                <div><strong>Pelanggaran Tab:</strong> <span id="tab-switch-count" style="color:#dc2626; font-weight:bold;">0</span> kali</div>
+            </div>
+
+            <form id="quiz-form">
+                <div id="questions-container"></div>
+                <button type="button" class="btn btn-success" onclick="submitQuiz()">Selesaikan & Kumpulkan Ujian</button>
+            </form>
+        </div>
+
+        <!-- HALAMAN HASIL SISWA -->
+        <div id="result-section">
+            <h2>Ujian Selesai!</h2>
+            <p>Terima kasih telah menyelesaikan ujian dengan jujur.</p>
+
+            <div class="score-box">
+                <div>Nilai Akhir Anda</div>
+                <div class="score-number" id="final-score">0</div>
+                <p>Jawaban Benar: <span id="correct-answers">0</span> dari 50 Soal</p>
+            </div>
+
+            <button class="btn btn-success" onclick="downloadIndividualResult()">📥 Download Bukti Nilai (CSV)</button>
+            <button class="btn btn-secondary" onclick="location.reload()">🔄 Kembali ke Halaman Depan</button>
+        </div>
+    </div>
+
+    <script>
+        // Mencegah Shortcut Keyboard Anti-Cheat
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12' || 
+               (e.ctrlKey && e.shiftKey && e.key === 'I') || 
+               (e.ctrlKey && e.key === 'u') || 
+               (e.ctrlKey && e.key === 'c') ||
+               (e.ctrlKey && e.key === 'p')) {
+                e.preventDefault();
+            }
+        });
+
+        // Deteksi Pindah Tab / Keluar Aplikasi
+        let tabSwitchCount = 0;
+        let isQuizActive = false;
+
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden && isQuizActive) {
+                tabSwitchCount++;
+                document.getElementById('tab-switch-count').innerText = tabSwitchCount;
+                document.getElementById('warning-modal').style.display = 'flex';
+            }
+        });
+
+        function closeWarning() {
+            document.getElementById('warning-modal').style.display = 'none';
+        }
+
+        // Database 50 Soal Pilihan Ganda
+        const questionsDatabase = [
+            // ANALYTICAL EXPOSITION (1-17)
+            { q: "What is the primary purpose of an analytical exposition text?", options: ["To amuse or entertain the readers", "To persuade the reader that a topic is an important matter", "To describe a specific person, place, or thing", "To instruct how to operate something", "To recount past events chronologically"], answer: 1 },
+            { q: "Which of the following represents the correct structure of an analytical exposition text?", options: ["Orientation - Complication - Resolution", "Identification - Description", "Thesis - Arguments - Reiteration", "General Statement - Sequenced Explanation", "Goal - Materials - Steps"], answer: 2 },
+            { q: "The final paragraph in an analytical exposition text which restates the writer's stance is called...", options: ["Recommendation", "Reiteration", "Complication", "Resolution", "Identification"], answer: 1 },
+            { q: "What is the function of the 'Thesis' in an analytical exposition?", options: ["To detail the arguments", "To introduce the topic and indicate the writer's position", "To conclude the discussion", "To provide statistical evidence", "To summarize all paragraphs"], answer: 1 },
+            { q: "Which grammatical tense is predominantly used in analytical exposition texts?", options: ["Simple Past Tense", "Present Continuous Tense", "Simple Present Tense", "Past Perfect Tense", "Future Tense"], answer: 2 },
+            { q: "Internal conjunctions such as 'firstly', 'secondly', and 'furthermore' are used to...", options: ["Connect sentences and structure arguments", "Express past experiences", "Describe physical appearances", "Show command and requests", "Ask direct questions"], answer: 0 },
+            { q: "'From the facts above, it can be concluded that learning English is essential.' This sentence is located in the...", options: ["Thesis", "Argument 1", "Argument 2", "Reiteration", "Complication"], answer: 3 },
+            { q: "In the sentence 'Air pollution is severe because vehicles emit toxic gases', the word 'because' indicates...", options: ["Contrast", "Addition", "Causal relationship", "Time sequence", "Condition"], answer: 2 },
+            { q: "Which of the following is NOT a typical example of an analytical exposition text?", options: ["An editorial in a newspaper", "A speech regarding environmental protection", "A legend of a mountain", "An essay about the harms of smoking", "A letter to the editor about public transport"], answer: 2 },
+            { q: "An argument section in analytical exposition contains...", options: ["A twist in the story", "Point and elaboration/evidence", "Step-by-step instructions", "Character dialogue", "A moral recommendation"], answer: 1 },
+            { q: "Evaluative language reflects the writer's attitude. An example of an evaluative word is...", options: ["Building", "Crucial", "Yesterday", "Run", "Green"], answer: 1 },
+            { q: "What is the Indonesian meaning of 'Reiteration' in text structure?", options: ["Penegasan kembali", "Latar belakang", "Penyelesaian masalah", "Langkah kerja", "Uraian fakta"], answer: 0 },
+            { q: "'It is obvious that vocational skills are vital for future careers.' The word 'vital' is closest in meaning to...", options: ["Unimportant", "Crucial", "Secondary", "Difficult", "Optional"], answer: 1 },
+            { q: "Select the most suitable Thesis statement for 'Benefits of Exercise':", options: ["I went jogging yesterday morning.", "Exercise is an activity done by moving muscles.", "I strongly believe that regular exercise is essential for physical and mental health.", "How to exercise effectively at home.", "Many people do not like working out."], answer: 2 },
+            { q: "'Moreover, recycling reduces the volume of landfill waste.' The word 'Moreover' functions to...", options: ["Contrast ideas", "Add an supporting argument", "Summarize the text", "State a problem", "Show time order"], answer: 1 },
+            { q: "To make an analytical exposition convincing, arguments must be supported by...", options: ["Fictional stories", "Unverified rumors", "Facts, statistics, and logical reasoning", "Personal myths", "Humorous anecdotes"], answer: 2 },
+            { q: "Modal verbs like 'should' or 'must' in analytical exposition are used to...", options: ["Express past events", "Emphasize necessity or strong opinion", "Ask polite permission", "State uncertainty", "Describe continuous action"], answer: 1 },
+
+            // DEGREES OF COMPARISON (18-34)
+            { q: "My current laptop is ... than my old one.", options: ["fast", "faster", "fastest", "more fast", "most fast"], answer: 1 },
+            { q: "This is the ... movie I have ever watched in my life.", options: ["more exciting", "exciting", "most exciting", "excitinger", "as exciting"], answer: 2 },
+            { q: "A motorcycle is not as ... as a sports car.", options: ["expensive", "more expensive", "most expensive", "expensiver", "expensively"], answer: 0 },
+            { q: "Yesterday was bad, but today's weather is even ...", options: ["bad", "worse", "worst", "bader", "more bad"], answer: 1 },
+            { q: "Among all the students in the class, Budi is the ...", options: ["tall", "taller", "tallest", "more tall", "most tall"], answer: 2 },
+            { q: "Your project result is good, but her result is ...", options: ["good", "better", "best", "gooder", "more good"], answer: 1 },
+            { q: "She can speak English as ... as a native speaker.", options: ["fluent", "fluently", "more fluently", "most fluently", "fluenter"], answer: 1 },
+            { q: "The final exam was ... than we originally expected.", options: ["easy", "easier", "easiest", "more easy", "most easy"], answer: 1 },
+            { q: "Which of the following sentences is grammatically correct?", options: ["He is the more intelligent student in class.", "She is smarter than her brother.", "They are the most smartest team.", "This building is more tall than that one.", "I am as taller as you."], answer: 1 },
+            { q: "Mount Everest is the ... peak on Earth.", options: ["high", "higher", "highest", "more high", "most high"], answer: 2 },
+            { q: "My house is located ... from the school than yours.", options: ["far", "farther", "farthest", "more far", "farer"], answer: 1 },
+            { q: "I have ... pocket money left than my younger sister.", options: ["little", "less", "least", "fewer", "few"], answer: 1 },
+            { q: "The workshop room is as ... as the computer laboratory.", options: ["spacious", "more spacious", "most spacious", "spaciouser", "spaciously"], answer: 0 },
+            { q: "Mr. Hendra is the ... employee in our department.", options: ["hard-working", "more hard-working", "most hard-working", "hard-workinger", "hard-workingest"], answer: 2 },
+            { q: "Fresh water is ... for your body than sugary drinks.", options: ["good", "better", "best", "healthier", "healthy"], answer: 1 },
+            { q: "My grandfather is ... than my grandmother.", options: ["old", "older", "oldest", "elder", "more old"], answer: 1 },
+            { q: "Identify the sentence that uses the SUPERLATIVE degree correctly:", options: ["He runs as fast as a deer.", "This road is wider than the previous one.", "Tokek is the largest lizard in this area.", "She is more patient than her sister.", "My bag is as heavy as yours."], answer: 2 },
+
+            // AGREEMENT & DISAGREEMENT (35-50)
+            { q: "A: 'I think we should implement green energy in our school.'<br>B: '... It will greatly reduce pollution.'", options: ["I disagree", "I don't think so", "I completely agree", "I am doubtful", "I oppose that"], answer: 2 },
+            { q: "X: 'The new rule regarding school uniforms is too strict.'<br>Y: '... It helps build discipline among students.'", options: ["I agree with you", "I don't think so", "You are totally right", "Absolutely", "I am on your side"], answer: 1 },
+            { q: "A: 'Let me order fried rice for lunch.'<br>B: '... I was just about to suggest that!'", options: ["That's a terrible idea", "I couldn't agree more", "I disagree", "No way", "I doubt it"], answer: 1 },
+            { q: "Which of the following is an expression of DISAGREEMENT?", options: ["I share the same view.", "That is exactly what I think.", "I am afraid I have to disagree with you.", "I agree 100 percent.", "You have a very good point."], answer: 2 },
+            { q: "Rina: 'English is the easiest subject in school.'<br>Siti: '... I find Mathematics much easier.'", options: ["I am not sure about that", "I agree completely", "Exactly", "You are perfectly right", "I feel the same way"], answer: 0 },
+            { q: "Which phrase indicates PARTIAL agreement?", options: ["I totally disagree with your idea.", "I completely agree with you.", "I agree up to a point, but we need to consider the cost.", "You are completely wrong.", "Absolutely spot on!"], answer: 2 },
+            { q: "A: 'We should ban single-use plastics immediately.'<br>B: 'I agree with you, but we must provide eco-friendly alternatives first.'<br>B's statement shows...", options: ["Total disagreement", "Total agreement", "Partial agreement", "Complete ignorance", "Hesitation"], answer: 2 },
+            { q: "A: 'SMK graduates possess practical skills ready for industry.'<br>B: 'Exactly!'<br>What does B mean?", options: ["B disagrees with A", "B fully agrees with A", "B is confused by A", "B is asking for proof", "B refuses the opinion"], answer: 1 },
+            { q: "How can you politely express strong disagreement in a formal discussion?", options: ["You are stupid.", "That's completely wrong!", "I see your point, but I hold a different perspective.", "Shut up, that's false.", "I agree with everything."], answer: 2 },
+            { q: "A: 'Our class needs a new air conditioner.'<br>B: '...' (Expressing strong agreement)", options: ["I disagree.", "I don't think so.", "No doubt about it!", "I am not with you.", "That is incorrect."], answer: 2 },
+            { q: "When someone says 'I couldn't agree more', it implies that they...", options: ["Disagree completely", "Agree partially", "Agree completely", "Are undecided", "Have no opinion"], answer: 2 },
+            { q: "A: 'The seminar was extremely boring.'<br>B: '... I nearly fell asleep during the presentation.'", options: ["I don't think so", "I completely disagree", "You are absolutely right", "I am not sure", "I doubt it"], answer: 2 },
+            { q: "Which of the following phrases expresses AGREEMENT?", options: ["I don't buy that.", "That makes total sense to me.", "I totally reject that assertion.", "You must be joking.", "I don't think that is true."], answer: 1 },
+            { q: "A: 'We must submit our assignment today.'<br>B: 'I don't agree. The deadline is next Monday.'<br>In this dialogue, B...", options: ["Accepts A's opinion", "Agrees with A", "Disagrees with A", "Gives advice to A", "Requests clarification"], answer: 2 },
+            { q: "X: 'Teamwork produces better outcomes than working alone.'<br>Y: 'I am on the same page.'<br>The idiom 'on the same page' means...", options: ["I disagree", "I am reading the same book", "I agree completely", "I am confused", "I don't care"], answer: 2 },
+            { q: "A: 'Online learning is much more effective than offline learning.'<br>B: 'I beg to differ.'<br>What does B express?", options: ["B begs for help", "B completely agrees", "B respectfully disagrees", "B wants to leave the meeting", "B supports A's opinion"], answer: 2 }
+        ];
+
+        // Algoritma Pengacak Array (Fisher-Yates)
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        let currentStudent = { name: '', class: '' };
+        let activeQuizData = [];
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classInput = document.getElementById('student-class').value.trim();
+
+            if (!nameInput || !classInput) {
+                alert('Mohon isi Nama Lengkap dan Kelas/Jurusan Anda terlebih dahulu!');
+                return;
+            }
+
+            currentStudent.name = nameInput;
+            currentStudent.class = classInput;
+
+            document.getElementById('display-student-info').innerText = ${currentStudent.name} (${currentStudent.class});
+            
+            // Acak Soal dan Opsi Pilihan
+            activeQuizData = questionsDatabase.map((q) => {
+                let correctText = q.options[q.answer];
+                let shuffledOpts = shuffle([...q.options]);
+                let newAnswerIndex = shuffledOpts.indexOf(correctText);
+                return {
+                    q: q.q,
+                    options: shuffledOpts,
+                    correctIndex: newAnswerIndex
+                };
+            });
+
+            activeQuizData = shuffle(activeQuizData);
+
+            // Render Soal ke Halaman
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            activeQuizData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+
+                const qTitle = document.createElement('div');
+                qTitle.className = 'question-text';
+                qTitle.innerHTML = ${index + 1}. ${item.q};
+                card.appendChild(qTitle);
+
+                const optList = document.createElement('ul');
+                optList.className = 'options-list';
+
+                item.options.forEach((optText, optIdx) => {
+                    const li = document.createElement('li');
+                    li.className = 'option-item';
+
+                    const label = document.createElement('label');
+                    label.className = 'option-label';
+
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = q_${index};
+                    radio.value = optIdx;
+
+                    label.appendChild(radio);
+                    label.appendChild(document.createTextNode(` ${String.fromCharCode(65 + optIdx)}. ${optText}`));
+                    li.appendChild(label);
+                    optList.appendChild(li);
+                });
+
+                card.appendChild(optList);
+                container.appendChild(card);
+            });
+
+            document.getElementById('identity-section').style.display = 'none';
+            document.getElementById('quiz-section').style.display = 'block';
+            isQuizActive = true;
+            window.scrollTo(0, 0);
+        }
+
+        function submitQuiz() {
+            let correctCount = 0;
+            const total = activeQuizData.length;
+
+            activeQuizData.forEach((item, index) => {
+                const selected = document.querySelector(input[name="q_${index}"]:checked);
+                if (selected && parseInt(selected.value) === item.correctIndex) {
+                    correctCount++;
+                }
+            });
+
+            const score = Math.round((correctCount / total) * 100);
+
+            // Simpan Otomatis ke Rekap Guru
+            saveResultToRecap(currentStudent.name, currentStudent.class, score, correctCount, tabSwitchCount);
+
+            // Tampilkan Nilai Siswa
+            document.getElementById('quiz-section').style.display = 'none';
+            document.getElementById('result-section').style.display = 'block';
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('correct-answers').innerText = correctCount;
+            
+            isQuizActive = false;
+            window.scrollTo(0, 0);
+        }
+
+        // --- SISTEM REKAP NILAI & STORAGE ---
+        function saveResultToRecap(name, studentClass, score, correct, violations) {
+            let recap = JSON.parse(localStorage.getItem('english_quiz_recap') || '[]');
+            const now = new Date();
+            const timeStr = ${now.toLocaleDateString('id-ID')} ${now.toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'})};
+
+            recap.push({
+                time: timeStr,
+                name: name,
+                class: studentClass,
+                score: score,
+                correct: correct,
+                violations: violations
+            });
+
+            localStorage.setItem('english_quiz_recap', JSON.stringify(recap));
+        }
+
+        function accessTeacherPanel() {
+            const password = prompt("Masukkan Password Guru untuk membuka Rekap Nilai:");
+            if (password === "guru123" || password === "admin") {
+                renderRecapTable();
+                document.getElementById('recap-table-container').style.display = 'block';
+            } else if (password !== null) {
+                alert("Password salah! Akses ditolak.");
+            }
+        }
+
+        function renderRecapTable() {
+            let recap = JSON.parse(localStorage.getItem('english_quiz_recap') || '[]');
+            const tbody = document.getElementById('recap-tbody');
+            tbody.innerHTML = '';
+
+            if (recap.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Belum ada data rekap nilai.</td></tr>';
+                return;
+            }
+
+            recap.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${item.time}</td>
+                    <td><strong>${item.name}</strong></td>
+                    <td>${item.class}</td>
+                    <td><strong style="color:#15803d;">${item.score}</strong></td>
+                    <td>${item.correct} / 50</td>
+                    <td><span style="color:${item.violations > 0 ? '#dc2626' : '#16a34a'};">${item.violations} kali</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function exportToCSV() {
+            let recap = JSON.parse(localStorage.getItem('english_quiz_recap') || '[]');
+            if (recap.length === 0) {
+                alert("Tidak ada data untuk diunduh!");
+                return;
+            }
+
+            let csvContent = "data:text/csv;charset=utf-8,No,Waktu,Nama Siswa,Kelas,Nilai,Benar,Pelanggaran Pindah Tab\n";
+            recap.forEach((item, index) => {
+                csvContent += "${index + 1}","${item.time}","${item.name}","${item.class}","${item.score}","${item.correct}","${item.violations}"\n;
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", Rekap_Nilai_Inggris_XI_${new Date().toISOString().slice(0,10)}.csv);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function downloadIndividualResult() {
+            const score = document.getElementById('final-score').innerText;
+            const correct = document.getElementById('correct-answers').innerText;
+            let csvContent = "data:text/csv;charset=utf-8,Nama,Kelas,Nilai,Benar,Pelanggaran Pindah Tab\n";
+            csvContent += "${currentStudent.name}","${currentStudent.class}","${score}","${correct}","${tabSwitchCount}"\n;
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", Hasil_Ujian_${currentStudent.name.replace(/\s+/g, '_')}.csv);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function clearRecapData() {
+            if (confirm("Apakah Anda yakin ingin menghapus SELURUH rekap nilai siswa yang tersimpan di browser ini?")) {
+                localStorage.removeItem('english_quiz_recap');
+                renderRecapTable();
+                alert("Data rekap berhasil dibersihkan.");
+            }
+        }
+    </script>
+</body>
+</html>
