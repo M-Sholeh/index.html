@@ -1202,4 +1202,619 @@ async function jurnalPage(el, admin) {
     try {
       const d = await call('listJurnal', q);
       S.cache.jurnal = d.rows; S.cache.jurnalQ = d;
-      $('#jrOut', el).innerHTML = '<div class="card"><div class="ch">' + d.rows.length + ' jurnal \u00b7 ' + esc(fmtTgl(d.from)) + ' s/d ' + esc(fmtTgl(d.to)) + '<span class="acts"><button class="btn ghost sm" data-act="expJurnal" data-fmt="xlsx">' + ico('download', 'sm') + ' Excel</button><button class="btn ghost sm" data-act="expJurnal" data-fmt="pdf">' + ico('file', 'sm') + ' PDF</button></span></div>' + tbl('jurnal', jurnalCols(admin, true), d.rows, { size: 15, empty: 'Belum 
+      $('#jrOut', el).innerHTML = '<div class="card"><div class="ch">' + d.rows.length + ' jurnal \u00b7 ' + esc(fmtTgl(d.from)) + ' s/d ' + esc(fmtTgl(d.to)) + '<span class="acts"><button class="btn ghost sm" data-act="expJurnal" data-fmt="xlsx">' + ico('download', 'sm') + ' Excel</button><button class="btn ghost sm" data-act="expJurnal" data-fmt="pdf">' + ico('file', 'sm') + ' PDF</button></span></div>' + tbl('jurnal', jurnalCols(admin, true), d.rows, { size: 15, empty: 'Belum ada jurnal pada rentang ini.' }) + '</div>';
+      tblDraw('jurnal');
+    } catch (e) { toast(e.message, 'err'); }
+  };
+  FORMS.jurnal = load;
+  if (!admin) await renderTertunda($('#jtOut', el));
+  await load($('form', el));
+}
+P.jurnal = (el) => jurnalPage(el, true);
+ACT.expJurnal = (b) => {
+  const d = S.cache.jurnalQ, admin = S.user.role === 'admin';
+  exportData(b.getAttribute('data-fmt'), { title: 'Jurnal Kelas \u2014 ' + (S.sekolah || ''), sub: ['Periode: ' + fmtTgl(d.from) + ' s/d ' + fmtTgl(d.to), admin ? 'Seluruh guru sesuai filter' : 'Guru: ' + S.user.nama], cols: JURNAL_EXPORT(admin), rows: d.rows, file: 'Jurnal_Kelas_' + d.from + '_sd_' + d.to });
+};
+ACT.lihatJurnal = (b) => {
+  const x = S.cache.jurnal.find((j) => j.id_jurnal === b.getAttribute('data-id'));
+  if (!x) return;
+  infoModal('Detail Jurnal', '<dl class="kv"><dt>Tanggal</dt><dd>' + esc(fmtTglHari(x.tanggal)) + '</dd><dt>Guru</dt><dd>' + esc(x.nama_guru) + '</dd><dt>Kelas</dt><dd>' + esc(x.kelas) + ' \u00b7 ' + esc(x.mapel) + ' \u00b7 jam ke-' + esc(x.jam_ke) + ' (' + esc(x.jam_mulai) + '\u2013' + esc(x.jam_selesai) + ')</dd><dt>Materi</dt><dd>' + esc(x.materi) + '</dd><dt>Kegiatan</dt><dd>' + esc(x.kegiatan) + '</dd><dt>Siswa</dt><dd>Hadir ' + esc(x.siswa_hadir || '-') + ' \u00b7 Sakit ' + esc(x.siswa_sakit || '-') + ' \u00b7 Izin ' + esc(x.siswa_izin || '-') + ' \u00b7 Alpa ' + esc(x.siswa_alpa || '-') + '</dd><dt>Catatan</dt><dd>' + esc(x.catatan || '-') + '</dd>' + (x.id_pengganti ? '<dt>Penggantian</dt><dd>Menggantikan ' + esc(x.guru_asli) + '</dd>' : '') + '</dl>');
+};
+ACT.delJurnal = async (b) => {
+  if (!(await confirmBox('Hapus jurnal ini?', { danger: true, ok: 'Hapus' }))) return;
+  await call('deleteJurnal', { id_jurnal: b.getAttribute('data-id') }); toast('Jurnal dihapus.'); FORMS.jurnal($('form[data-form="jurnal"]'));
+};
+
+/* ============================ ADMIN: LAPORAN & UNDUHAN ============================ */
+const JENIS_LAP = {
+  kehadiran: { nama: 'Rekap Kehadiran', status: 'kehadiran' }, izin: { nama: 'Rekap Izin', status: 'izin' },
+  tidak_hadir: { nama: 'Rekap Tidak Hadir', status: 'tidak_hadir' }, pengganti: { nama: 'Rekap Penggantian Kelas', status: 'pengganti' }, ringkasan: { nama: 'Ringkasan per Guru', status: 'semua' }, semua: { nama: 'Semua Detail Presensi', status: 'semua' }
+};
+function lapCols(jenis) {
+  const base = [{ h: 'Tanggal', k: 'tanggal' }, { h: 'Hari', k: 'hari' }, { h: 'Nama Guru', k: 'nama_guru' }, { h: 'NIP', k: 'nip' }, { h: 'Kelas', k: 'kelas' }, { h: 'Mata Pelajaran', k: 'mapel' }, { h: 'Jam Ke', k: 'jam_ke' }, { h: 'Waktu', f: (x) => x.jam_mulai + '-' + x.jam_selesai }];
+  if (jenis === 'pengganti') return [{ h: 'Tanggal', k: 'tanggal' }, { h: 'Hari', k: 'hari' }, { h: 'Kelas', k: 'kelas' }, { h: 'Mata Pelajaran', k: 'mapel' }, { h: 'Jam Ke', k: 'jam_ke' }, { h: 'Waktu', f: (x) => x.jam_mulai + '-' + x.jam_selesai }, { h: 'Guru yang Digantikan', k: 'nama_asli' }, { h: 'Alasan', k: 'alasan' }, { h: 'Guru Pengganti', k: 'nama_pengganti' }, { h: 'Ditunjuk Oleh', k: 'ditunjuk_oleh' }, { h: 'Status', k: 'status', chip: true }, { h: 'Jam Presensi', f: (x) => cut5(x.jam_presensi) }, { h: 'Jarak (m)', k: 'jarak_m' }, { h: 'Jurnal', k: 'jurnal' }];
+  if (jenis === 'ringkasan') return [{ h: 'Nama Guru', k: 'nama' }, { h: 'NIP', k: 'nip' }, { h: 'Total Jam', k: 'total', num: true }, { h: 'Hadir', k: 'hadir', num: true }, { h: 'Terlambat', k: 'terlambat', num: true }, { h: 'Izin', k: 'izin', num: true }, { h: 'Tidak Hadir', k: 'tidak_hadir', num: true }, { h: '% Kehadiran', k: 'persen', num: true }, { h: 'Jurnal Terisi', k: 'jurnal_sudah', num: true }, { h: 'Jurnal Belum', k: 'jurnal_belum', num: true }, { h: 'Kelas Digantikan', k: 'digantikan', num: true }, { h: 'Kelas Mengganti', k: 'mengganti', num: true }];
+  if (jenis === 'izin') return base.concat([{ h: 'Keterangan Izin', k: 'keterangan' }, { h: 'Guru Pengganti', k: 'pengganti' }]);
+  if (jenis === 'tidak_hadir') return base.concat([{ h: 'Guru Pengganti', k: 'pengganti' }]);
+  return base.concat([{ h: 'Status', k: 'status', chip: true }, { h: 'Jam Presensi', f: (x) => cut5(x.jam_presensi) }, { h: 'Jarak (m)', k: 'jarak_m' }, { h: 'Jurnal', k: 'jurnal' }, { h: 'Guru Pengganti', k: 'pengganti' }]);
+}
+P.laporan = async (el) => {
+  const r = await refs();
+  const t = today();
+  el.innerHTML = pageHead('Laporan & Unduhan', 'Pilih jenis laporan dan periode, tampilkan, lalu unduh dalam Excel atau PDF.') +
+    '<div class="card"><form class="filters" data-form="laporan">' + fld('Jenis laporan', selIn('jenis', Object.keys(JENIS_LAP).map((k) => [k, JENIS_LAP[k].nama]), 'kehadiran')) + fld('Dari', '<input class="inp" type="date" name="from" value="' + monthStart(t) + '">') + fld('Sampai', '<input class="inp" type="date" name="to" value="' + t + '">') + fld('Guru', selIn('username', guruOpts(r.guru, 'Semua guru'), '')) +
+    '<div class="btnrow"><button class="btn" type="submit">Tampilkan</button></div></form>' +
+    '<div class="acts" style="margin-top:12px"><span class="muted sm" style="align-self:center">Rentang cepat:</span><button class="btn ghost sm" data-act="rng" data-r="hari">Hari ini</button><button class="btn ghost sm" data-act="rng" data-r="minggu">Minggu ini</button><button class="btn ghost sm" data-act="rng" data-r="bulan">Bulan ini</button><button class="btn ghost sm" data-act="rng" data-r="lalu">Bulan lalu</button></div></div><div id="lpOut"></div>';
+  FORMS.laporan = async (f) => {
+    const q = {}; $$('input,select', f).forEach((i) => { q[i.name] = i.value; });
+    try {
+      const d = await call('laporan', { from: q.from, to: q.to, username: q.username, status: JENIS_LAP[q.jenis].status });
+      const gname = q.username ? (r.guru.find((g) => g.username === q.username) || {}).nama : 'Semua guru';
+      S.cache.lap = { d: d, jenis: q.jenis, gname: gname };
+      const cols = lapCols(q.jenis), data = q.jenis === 'ringkasan' ? d.ringkasan : d.rows, T = d.total;
+      const tcols = cols.map((c) => ({ h: c.h, c: c.num ? 'num' : '', s: (x) => String(c.f ? c.f(x) : x[c.k]), f: (x) => { const v = c.f ? c.f(x) : x[c.k]; return c.chip ? stChip(v) : esc(v); } }));
+      const cnt = (k, v) => d.rows.filter((x) => x[k] === v).length;
+      const statHtml = q.jenis === 'pengganti'
+        ? stat('Total penggantian', d.rows.length, '#0f766e') + stat('Sudah presensi', cnt('status', 'Hadir'), '#16a34a') + stat('Belum presensi', cnt('status', 'Belum presensi'), '#f59e0b') + stat('Tidak presensi', cnt('status', 'Tidak presensi'), '#dc2626') + stat('Jurnal terisi', cnt('jurnal', 'Sudah'), '#3b82f6')
+        : stat('Total jadwal', T.total, '#0f766e') + stat('Hadir', T.hadir, '#16a34a') + stat('Terlambat', T.terlambat, '#f59e0b') + stat('Izin', T.izin, '#3b82f6') + stat('Tidak hadir', T.tidak_hadir, '#dc2626') + stat('% Kehadiran', T.persen + '%', '#14b8a6') + stat('Kelas digantikan', T.digantikan, '#9333ea');
+      $('#lpOut', el).innerHTML = '<div class="stats">' + statHtml + '</div>' +
+        '<div class="card"><div class="ch">' + esc(JENIS_LAP[q.jenis].nama) + ' \u00b7 ' + data.length + ' baris<span class="acts"><button class="btn sm" data-act="expLap" data-fmt="xlsx">' + ico('download', 'sm') + ' Unduh Excel</button><button class="btn sm" data-act="expLap" data-fmt="pdf">' + ico('file', 'sm') + ' Unduh PDF</button></span></div>' + tbl('lap', tcols, data, { size: 15, empty: 'Tidak ada data pada periode ini.' }) + '</div>';
+      tblDraw('lap');
+    } catch (e) { toast(e.message, 'err'); }
+  };
+  FORMS.laporan($('form', el));
+};
+ACT.rng = (b) => {
+  const f = $('form[data-form="laporan"]'); if (!f) return;
+  const t = today(), k = b.getAttribute('data-r'), dow = new Date(Date.UTC(+t.slice(0, 4), +t.slice(5, 7) - 1, +t.slice(8, 10))).getUTCDay();
+  let a = t, z = t;
+  if (k === 'minggu') a = addDaysStr(t, -((dow + 6) % 7));
+  else if (k === 'bulan') a = monthStart(t);
+  else if (k === 'lalu') { z = addDaysStr(monthStart(t), -1); a = monthStart(z); }
+  f.elements.from.value = a; f.elements.to.value = z;
+  FORMS.laporan(f);
+};
+ACT.expLap = (b) => {
+  const c = S.cache.lap; if (!c) return;
+  const d = c.d, ring = c.jenis === 'ringkasan';
+  exportData(b.getAttribute('data-fmt'), {
+    title: 'Laporan Presensi Guru \u2014 ' + JENIS_LAP[c.jenis].nama, sub: [S.sekolah || '', 'Periode: ' + fmtTgl(d.from) + ' s/d ' + fmtTgl(d.to), 'Guru: ' + c.gname, 'Dicetak: ' + fmtTgl(today()) + ' ' + nowJ().time + ' WIB'],
+    cols: lapCols(c.jenis), rows: ring ? d.ringkasan : d.rows, file: 'Laporan_' + JENIS_LAP[c.jenis].nama + '_' + d.from + '_sd_' + d.to
+  });
+};
+
+/* ============================ PIKET & PENGGANTI (ADMIN & GURU) ============================ */
+const HARI_PIKET = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+function piketGrid(list, admin) {
+  const hariIni = hariOf(today());
+  const hari = HARI_PIKET.filter((h) => ['Sabtu', 'Minggu'].indexOf(h) < 0 || list.some((p) => p.hari === h));
+  return '<div class="daygrid">' + hari.map((h) => {
+    const items = list.filter((p) => p.hari === h);
+    return '<div class="daycol"><h4>' + h + (h === hariIni ? ' \u00b7 hari ini' : '') + '</h4>' + (items.length ? items.map((p) => '<div class="it pk"><div><b>' + esc(p.nama_guru) + '</b>' + (p.catatan ? '<span class="muted sm">' + esc(p.catatan) + '</span>' : '') + (p.status === 'Nonaktif' ? '<span class="muted sm">Guru nonaktif</span>' : '') + '</div>' +
+      (admin ? '<button class="btn danger sm" data-act="delPiket" data-id="' + p.id_piket + '" aria-label="Hapus dari jadwal piket">' + ico('trash', 'sm') + '</button>' : '') + '</div>').join('') : '<div class="muted sm">Belum ada guru piket.</div>') + '</div>';
+  }).join('') + '</div>';
+}
+function kosongChip(r) {
+  if (r.state === 'hadir') return chip('Sudah mengganti', 'hadir');
+  if (r.state === 'ditunjuk') return chip('Ditunjuk', 'terlambat');
+  return r.lewat ? chip('Terlewat', 'belum') : chip('Butuh pengganti', 'tidak');
+}
+function kosongCols(admin) {
+  return [
+    { h: 'Waktu', f: waktuTd, s: (r) => r.jam_mulai + ' ' + r.jam_ke, c: 'nw' },
+    { h: 'Kelas / Mapel', f: (r) => esc(r.kelas) + '<div class="muted sm">' + esc(r.mapel) + '</div>', s: (r) => r.kelas + ' ' + r.mapel },
+    { h: 'Guru berhalangan', f: (r) => '<b>' + esc(r.nama_asli) + '</b><div class="muted sm">' + esc(r.alasan) + '</div>', s: (r) => r.nama_asli + ' ' + r.alasan },
+    { h: 'Guru pengganti', f: (r) => r.pengganti ? '<b>' + esc(r.pengganti.nama) + '</b><div class="muted sm">' + (r.state === 'hadir' ? 'presensi ' + esc(cut5(r.pengganti.jam_presensi)) : 'belum presensi') + ' \u00b7 oleh ' + esc(r.pengganti.ditunjuk_oleh) + '</div>' : '<span class="muted">-</span>', s: (r) => r.pengganti ? r.pengganti.nama : '' },
+    { h: 'Status', f: kosongChip, s: (r) => r.state, c: 'nw' },
+    { h: 'Aksi', c: 'nw', f: (r) => {
+      const b = [], i = r._i;
+      if (r.state !== 'hadir' && !r.lewat) b.push('<button class="btn sm" data-act="tunjuk" data-i="' + i + '">' + ico('swap', 'sm') + (r.state === 'ditunjuk' ? ' Ganti' : ' Tunjuk Pengganti') + '</button>');
+      if (r.state === 'ditunjuk' || (r.state === 'hadir' && admin)) b.push('<button class="btn danger sm" data-act="batalPeng" data-i="' + i + '">Batalkan</button>');
+      return b.length ? '<div class="acts">' + b.join('') + '</div>' : '<span class="muted">-</span>';
+    } }
+  ];
+}
+async function loadKosong() {
+  const box = $('#ksOut');
+  if (!box) return;
+  const admin = S.user.role === 'admin', inp = $('#ksTgl');
+  const d = await call('kelasKosong', admin && inp && inp.value ? { tanggal: inp.value } : {});
+  d.rows.forEach((r, i) => { r._i = i; });
+  S.cache.kosong = d;
+  const n = (st, lw) => d.rows.filter((r) => r.state === st && (lw === undefined || r.lewat === lw)).length;
+  box.innerHTML = '<div class="muted sm" style="margin-bottom:10px">' + esc(fmtTglHari(d.tanggal)) + '</div><div class="stats">' + stat('Butuh pengganti', n('butuh', false), '#e11d48') + stat('Sudah ditunjuk', n('ditunjuk'), '#f59e0b') + stat('Sudah mengganti', n('hadir'), '#16a34a') + stat('Terlewat tanpa pengganti', n('butuh', true), '#94a3b8') + '</div>' +
+    tbl('kosong', kosongCols(admin), d.rows, { size: 15, empty: 'Tidak ada kelas yang ditinggal guru pada tanggal ini.' });
+  tblDraw('kosong');
+}
+ACT.tunjuk = async (b) => {
+  const r = S.cache.kosong && S.cache.kosong.rows[+b.getAttribute('data-i')];
+  if (!r) return;
+  const list = await call('guruTersedia', { tanggal: r.tanggal, id_jadwal: r.id_jadwal });
+  const intro = '<b>' + esc(r.kelas) + '</b> \u00b7 ' + esc(r.mapel) + '<br>' + esc(fmtTglHari(r.tanggal)) + ' \u00b7 ' + esc(r.jam_mulai) + '\u2013' + esc(r.jam_selesai) + '<br>Guru berhalangan: <b>' + esc(r.nama_asli) + '</b> (' + esc(r.alasan) + ')';
+  if (!list.length) { infoModal('Tunjuk Guru Pengganti', '<p>' + intro + '</p><div class="alert warn" style="margin-top:12px"><div><b>Tidak ada guru yang bebas pada jam ini.</b> Semua guru sedang mengajar, izin, atau sudah ditunjuk menggantikan kelas lain.</div></div>'); return; }
+  formModal({
+    title: 'Tunjuk Guru Pengganti', submitText: 'Tunjuk Pengganti', intro: intro,
+    fields: [
+      { n: 'username_pengganti', l: 'Guru pengganti', t: 'select', req: true, full: true, v: r.pengganti ? r.pengganti.username : '', opts: [['', '- pilih guru -']].concat(list.map((g) => [g.username, g.nama + (g.piket ? ' \u00b7 guru piket' : '')])), help: 'Hanya guru yang tidak mengajar, tidak izin, dan tidak bentrok pada jam ini yang ditampilkan.' },
+      { n: 'alasan', l: 'Catatan (opsional)', t: 'textarea', rows: 2, max: 200, full: true, ph: 'contoh: kelas diberi tugas mandiri dari guru mapel' }
+    ],
+    onSubmit: async (v) => { await api('tunjukPengganti', { tanggal: r.tanggal, id_jadwal: r.id_jadwal, username_pengganti: v.username_pengganti, alasan: v.alasan }); toast('Guru pengganti ditunjuk. Ia akan melihat tugasnya di Beranda.'); await loadKosong(); }
+  });
+};
+ACT.batalPeng = async (b) => {
+  const r = S.cache.kosong && S.cache.kosong.rows[+b.getAttribute('data-i')];
+  if (!r || !r.pengganti) return;
+  const msg = r.state === 'hadir' ? 'Guru pengganti <b>' + esc(r.pengganti.nama) + '</b> sudah presensi. Membatalkan akan menghapus presensi dan jurnal pengganti tersebut.' : 'Batalkan penunjukan <b>' + esc(r.pengganti.nama) + '</b> untuk kelas ' + esc(r.kelas) + '?';
+  if (!(await confirmBox(msg, { danger: true, ok: 'Ya, batalkan' }))) return;
+  await call('batalPengganti', { id_pengganti: r.pengganti.id_pengganti });
+  toast('Penunjukan pengganti dibatalkan.');
+  await loadKosong();
+};
+P.piket = async (el) => {
+  const list = await callQ('listPiket');
+  S.cache.piket = list;
+  const t = today();
+  el.innerHTML = pageHead('Piket & Pengganti', 'Atur guru piket tiap hari. Guru piket atau admin menunjuk guru pengganti untuk kelas yang ditinggal. Pengganti presensi dengan GPS dan mengisi jurnal kelas tersebut.', '<button class="btn" data-act="addPiket">' + ico('plus', 'sm') + ' Tambah Guru Piket</button>') +
+    '<div class="card"><div class="ch">Jadwal guru piket mingguan</div>' + piketGrid(list, true) + '</div>' +
+    '<div class="card"><div class="ch">Kelas yang ditinggal guru</div><form class="filters" data-form="kosong">' + fld('Tanggal', '<input class="inp" type="date" name="tanggal" id="ksTgl" value="' + t + '" min="' + addDaysStr(t, -90) + '" max="' + addDaysStr(t, 60) + '">') +
+    '<div class="btnrow"><button class="btn" type="submit">Tampilkan</button><button type="button" class="btn ghost" data-act="ksHari" data-d="0">Hari ini</button><button type="button" class="btn ghost" data-act="ksHari" data-d="1">Besok</button></div></form>' +
+    '<p class="help" style="margin:10px 0 14px">Kelas dianggap kosong bila gurunya memiliki izin yang disetujui, atau belum presensi setelah batas menit yang diatur di Pengaturan Sekolah. Untuk tanggal mendatang, daftar berasal dari izin yang sudah disetujui sehingga pengganti bisa disiapkan lebih awal.</p><div id="ksOut"></div></div>';
+  FORMS.kosong = () => loadKosong();
+  await loadKosong();
+};
+ACT.ksHari = (b) => { const i = $('#ksTgl'); if (i) { i.value = addDaysStr(today(), +b.getAttribute('data-d')); loadKosong(); } };
+ACT.addPiket = async () => {
+  const r = await refs();
+  formModal({
+    title: 'Tambah Guru Piket', submitText: 'Simpan',
+    fields: [
+      { n: 'hari', l: 'Hari', t: 'select', req: true, opts: HARI_PIKET.slice(0, 6).map((h) => [h, h]), v: hariOf(today()) === 'Minggu' ? 'Senin' : hariOf(today()) },
+      { n: 'username_guru', l: 'Guru', t: 'select', req: true, opts: guruOpts(r.guru.filter((g) => g.status === 'Aktif'), '- pilih guru -') },
+      { n: 'catatan', l: 'Catatan (opsional)', full: true, ph: 'contoh: piket gerbang dan ruang guru' }
+    ],
+    onSubmit: async (v) => { await api('savePiket', v); toast('Guru piket ditambahkan.'); go('piket'); }
+  });
+};
+ACT.delPiket = async (b) => {
+  if (!(await confirmBox('Hapus guru ini dari jadwal piket? Penunjukan pengganti yang sudah dibuat tidak ikut terhapus.', { danger: true, ok: 'Hapus' }))) return;
+  await call('deletePiket', { id_piket: b.getAttribute('data-id') });
+  toast('Guru piket dihapus.'); go('piket');
+};
+
+/* ============================ GANTI PASSWORD (ADMIN & GURU) ============================ */
+function passwordCard() {
+  return '<form class="card" data-form="password" style="max-width:520px"><div class="ch">Ganti password</div><div class="fg">' +
+    fieldHtml({ n: 'password_lama', l: 'Password saat ini', t: 'password', req: true, full: true }, '') + fieldHtml({ n: 'password_baru', l: 'Password baru (minimal 6 karakter)', t: 'password', req: true, full: true }, '') + fieldHtml({ n: 'konfirmasi', l: 'Ulangi password baru', t: 'password', req: true, full: true }, '') +
+    '</div><div style="margin-top:14px"><button class="btn" type="submit">Simpan Password</button></div></form>';
+}
+FORMS.password = async (f) => {
+  const v = {}; $$('input', f).forEach((i) => { v[i.name] = i.value; });
+  if (v.password_baru !== v.konfirmasi) { toast('Konfirmasi password tidak sama.', 'err'); return; }
+  try { await call('changePassword', { password_lama: v.password_lama, password_baru: v.password_baru }); toast('Password berhasil diganti.'); f.reset(); } catch (e) { toast(e.message, 'err'); }
+};
+P.password = async (el) => { el.innerHTML = pageHead('Ganti Password', 'Gunakan password yang sulit ditebak dan jangan dibagikan.') + passwordCard(); };
+
+/* ============================ GURU: JURNAL (FORM & TERTUNDA) ============================ */
+function jurnalModal(info, vals) {
+  formModal({
+    title: 'Jurnal Kelas', size: 'lg', submitText: 'Simpan Jurnal',
+    intro: '<b>' + esc(info.kelas) + '</b> \u00b7 ' + esc(info.mapel) + '<br>' + esc(fmtTglHari(info.tanggal)) + (info.jam ? ' \u00b7 ' + esc(info.jam) : '') + (info.guru_asli ? '<br><span style="color:#7c3aed;font-weight:700">Sebagai pengganti dari ' + esc(info.guru_asli) + '</span>' : ''),
+    values: vals || {},
+    fields: [
+      { n: 'materi', l: 'Materi pembelajaran', t: 'textarea', rows: 2, max: 500, req: true, full: true, ph: 'Pokok bahasan / kompetensi dasar hari ini' },
+      { n: 'kegiatan', l: 'Kegiatan pembelajaran', t: 'textarea', rows: 3, max: 1500, req: true, full: true, ph: 'Ringkasan kegiatan: pembukaan, inti, penutup, tugas' },
+      { n: 'siswa_hadir', l: 'Siswa hadir', t: 'number', min: 0, max: 999, ph: 'opsional' }, { n: 'siswa_sakit', l: 'Siswa sakit', t: 'number', min: 0, max: 999, ph: 'opsional' },
+      { n: 'siswa_izin', l: 'Siswa izin', t: 'number', min: 0, max: 999, ph: 'opsional' }, { n: 'siswa_alpa', l: 'Siswa alpa', t: 'number', min: 0, max: 999, ph: 'opsional' },
+      { n: 'catatan', l: 'Catatan (opsional)', t: 'textarea', rows: 2, max: 800, full: true, ph: 'Kendala, tindak lanjut, remedial, dll.' }
+    ],
+    onSubmit: async (v) => {
+      await api('saveJurnal', Object.assign({ id_jadwal: info.id_jadwal, tanggal: info.tanggal, id_pengganti: info.id_pengganti || '' }, v));
+      toast('Jurnal tersimpan.');
+      afterJurnal();
+    }
+  });
+}
+function afterJurnal() { if (S.page === 'beranda') reloadHari(); else go(S.page); }
+async function renderTertunda(box) {
+  const list = await callQ('jurnalTertunda');
+  S.cache.tertunda = list;
+  if (!list.length) { box.innerHTML = alertBox('ok', '<b>Semua jurnal sudah terisi.</b> Terima kasih!'); return; }
+  box.innerHTML = '<div class="card" style="border-color:#fcd34d;background:#fffbeb"><div class="ch"><span style="display:inline-flex;gap:8px;align-items:center">' + ico('book') + ' Jurnal yang belum diisi (' + list.length + ')</span></div><div class="slots">' +
+    list.map((x, i) => '<div class="slot" style="--c:#f59e0b"><div class="jk"><div>' + esc(x.jam_ke || '-') + '<small>JAM</small></div></div><div class="inf"><b>' + esc(x.kelas) + ' \u00b7 ' + esc(x.mapel) + '</b><span class="muted sm">' + esc(fmtTglHari(x.tanggal)) + ' \u00b7 ' + esc(x.jam_mulai) + '\u2013' + esc(x.jam_selesai) + '</span>' + (x.id_pengganti ? '<span class="sm" style="color:#7c3aed;font-weight:700">Sebagai pengganti dari ' + esc(x.guru_asli) + '</span>' : '') + '</div><div class="st"><button class="btn sm" data-act="isiTertunda" data-i="' + i + '">' + ico('edit', 'sm') + ' Isi Jurnal</button></div></div>').join('') + '</div></div>';
+}
+ACT.isiTertunda = (b) => {
+  const x = S.cache.tertunda[+b.getAttribute('data-i')];
+  if (x) jurnalModal({ id_jadwal: x.id_jadwal, tanggal: x.tanggal, kelas: x.kelas, mapel: x.mapel, jam: x.jam_mulai + '\u2013' + x.jam_selesai, id_pengganti: x.id_pengganti, guru_asli: x.guru_asli });
+};
+ACT.editJurnal = (b) => {
+  const x = S.cache.jurnal.find((j) => j.id_jurnal === b.getAttribute('data-id'));
+  if (x) jurnalModal({ id_jadwal: x.id_jadwal, tanggal: x.tanggal, kelas: x.kelas, mapel: x.mapel, jam: x.jam_mulai + '\u2013' + x.jam_selesai, id_pengganti: x.id_pengganti, guru_asli: x.guru_asli }, x);
+};
+P.jurnalku = (el) => jurnalPage(el, false);
+
+/* ============================ GURU: BERANDA (JADWAL + GPS + PRESENSI) ============================ */
+function slotCalc(it, nowMin, st) {
+  if (it.state === 'izin' || it.state === 'sudah') return { state: it.state };
+  const mulai = toMin(it.jam_mulai), selesai = toMin(it.jam_selesai);
+  const buka = mulai - st.menit_buka_sebelum, telat = mulai + st.batas_terlambat_menit;
+  if (nowMin < buka) return { state: 'belum_buka', buka: fmtMin(buka) };
+  if (nowMin >= selesai) return { state: 'selesai' };
+  return { state: 'buka', status: nowMin <= telat ? 'Hadir' : 'Terlambat' };
+}
+function drawGps() {
+  const box = $('#gpsBox');
+  if (!box) return;
+  const ev = gpsEval(), s = S.settings;
+  let cls = '', title, text, btn = '';
+  const on = (label, ghost) => '<button class="btn' + (ghost ? ' ghost' : '') + '" data-act="gpsOn">' + ico('target', 'sm') + ' ' + label + '</button>';
+  if (GPS.state === 'asking') { cls = 'wait'; title = 'Mencari lokasi\u2026'; text = 'Izinkan akses lokasi jika peramban menanyakannya. Mencari sinyal GPS bisa memakan waktu beberapa detik.'; }
+  else if (GPS.state === 'denied') { cls = 'bad'; title = 'Izin lokasi diblokir'; text = GPS.err; btn = on('Coba lagi'); }
+  else if (GPS.state === 'error') { cls = 'warn'; title = 'GPS bermasalah'; text = GPS.err; btn = on('Coba lagi'); }
+  else if (!ev.ready) { title = 'GPS belum aktif'; text = 'Aktifkan GPS dan izinkan akses lokasi agar tombol presensi di kelas bisa digunakan.'; btn = on('Aktifkan GPS'); }
+  else if (!ev.accOk) { cls = 'warn'; title = 'Akurasi GPS rendah (\u00b1' + ev.acc + ' m)'; text = 'Batas akurasi \u00b1' + s.max_akurasi_m + ' m. Pindah ke area terbuka atau tunggu beberapa detik lalu perbarui lokasi.'; btn = on('Perbarui lokasi', true); }
+  else if (!ev.inside) { cls = 'bad'; title = 'Anda berada di luar area sekolah'; text = 'Jarak ' + ev.jarak + ' m dari titik sekolah (maksimal ' + s.radius_m + ' m). Presensi hanya bisa dilakukan di sekolah.'; btn = on('Perbarui lokasi', true); }
+  else { cls = 'ok'; title = 'Anda berada di area sekolah'; text = 'Jarak ' + ev.jarak + ' m dari titik sekolah \u00b7 akurasi \u00b1' + ev.acc + ' m. Presensi di kelas dapat dilakukan.'; btn = on('Perbarui lokasi', true); }
+  const sim = IS_PREVIEW ? '<div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="muted sm">Simulasi lokasi (hanya di pratinjau):</span><div class="seg">' + [['off', 'GPS mati'], ['out', 'Di luar sekolah'], ['in', 'Di sekolah']].map((m) => '<button data-act="sim" data-m="' + m[0] + '" class="' + (GPS.sim === m[0] ? 'on' : '') + '">' + m[1] + '</button>').join('') + '</div></div>' +
+    '<div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="muted sm">Simulasi jam (hanya di pratinjau):</span><input class="inp sm" type="time" id="simJam" value="' + nowJ().time + '" style="width:120px" aria-label="Jam simulasi"><button class="btn ghost sm" data-act="simJam">Terapkan jam</button><button class="btn ghost sm" data-act="simJamReset">Jam awal</button></div>' : '';
+  box.innerHTML = '<div class="gps ' + cls + '"><div class="pulse">' + ico('target') + '</div><div class="txt"><b>' + esc(title) + '</b><span class="muted">' + esc(text) + '</span></div>' + btn + '</div>' +
+    (s.lokasi_diatur ? '' : '<div class="alert warn" style="margin:12px 0 0"><div><b>Lokasi sekolah belum diatur admin.</b> Presensi belum bisa dilakukan.</div></div>') + sim;
+}
+function slotReason(ev, s) {
+  if (!s.lokasi_diatur) return 'Admin belum mengatur lokasi sekolah';
+  if (GPS.state !== 'ok') return GPS.state === 'denied' ? 'Izin lokasi diblokir \u2014 aktifkan lalu coba lagi' : 'Aktifkan GPS terlebih dahulu';
+  if (!ev.accOk) return 'Akurasi GPS rendah, perbarui lokasi';
+  if (!ev.inside) return 'Anda di luar area sekolah (' + ev.jarak + ' m)';
+  return '';
+}
+function drawSlots() {
+  drawPeng();
+  const box = $('#tabHari');
+  if (!box || !S.cache.hari) return;
+  const d = S.cache.hari, n = nowJ(), s = S.settings, ev = gpsEval();
+  if (d.libur) { box.innerHTML = '<div class="card"><div class="empty">Hari ini libur: <b>' + esc(d.libur) + '</b>.<br>Tidak ada presensi.</div></div>'; return; }
+  if (!d.items.length) { box.innerHTML = '<div class="card"><div class="empty">Tidak ada jadwal mengajar untuk hari ini.<br><span class="sm">Lihat tab "Jadwal mingguan" untuk seluruh jadwal Anda.</span></div></div>'; return; }
+  box.innerHTML = '<div class="slots">' + d.items.map((it) => {
+    const c = slotCalc(it, n.min, s);
+    let color = '#cbd5e1', status = '', action = '', hint = '';
+    if (c.state === 'izin') { color = '#3b82f6'; status = chip('Izin: ' + (d.izin ? d.izin.jenis : ''), 'izin'); }
+    else if (c.state === 'sudah') {
+      color = it.presensi.status === 'Hadir' ? '#16a34a' : '#f59e0b';
+      status = stChip(it.presensi.status) + ' <span class="muted sm">pukul ' + esc(cut5(it.presensi.jam_presensi)) + '</span>';
+      action = '<button class="btn sm ' + (it.jurnal ? 'ghost' : '') + '" data-act="isiJurnal" data-id="' + it.id_jadwal + '">' + ico('book', 'sm') + (it.jurnal ? ' Ubah Jurnal' : ' Isi Jurnal') + '</button>';
+      hint = it.jurnal ? 'Jurnal sudah terisi' : 'Jurnal belum diisi';
+    } else if (c.state === 'belum_buka') { status = chip('Belum dibuka', 'belum'); hint = 'Presensi dibuka pukul ' + c.buka; }
+    else if (c.state === 'selesai') { color = '#dc2626'; status = chip('Tidak Hadir', 'tidak'); hint = 'Waktu presensi berakhir. Hubungi admin untuk koreksi bila Anda sebenarnya hadir.'; }
+    else {
+      color = '#0f766e'; status = chip('Presensi dibuka', 'hadir');
+      const why = slotReason(ev, s);
+      action = '<button class="btn" data-act="presensi" data-id="' + it.id_jadwal + '"' + (why ? ' disabled' : '') + '>' + ico('check', 'sm') + ' Presensi Sekarang</button>';
+      hint = why || ('Jika sekarang: ' + c.status + (c.status === 'Hadir' ? ' (batas ' + fmtMin(toMin(it.jam_mulai) + s.batas_terlambat_menit) + ')' : ''));
+    }
+    if (it.digantikan) hint = (hint ? hint + ' \u00b7 ' : '') + 'Kelas digantikan oleh ' + it.digantikan;
+    return '<div class="slot" style="--c:' + color + '"><div class="jk"><div>' + esc(it.jam_ke || '-') + '<small>JAM</small></div></div><div class="inf"><b>' + esc(it.mapel) + '</b><span class="muted">' + esc(it.kelas) + ' \u00b7 ' + esc(it.jam_mulai) + '\u2013' + esc(it.jam_selesai) + '</span></div><div class="st">' + status + action + (hint ? '<div class="hint">' + esc(hint) + '</div>' : '') + '</div></div>';
+  }).join('') + '</div>';
+}
+function drawPeng() {
+  const box = $('#pengBox');
+  if (!box || !S.cache.hari) return;
+  const d = S.cache.hari, n = nowJ(), s = S.settings, ev = gpsEval();
+  let html = '';
+  if (d.piket) {
+    html += alertBox('', '<b>Anda bertugas piket hari ini.</b> ' + (d.kosong ? '<b>' + d.kosong + ' kelas</b> sedang butuh guru pengganti.' : 'Belum ada kelas kosong yang perlu pengganti saat ini.'), '<button class="btn sm" data-act="nav" data-p="piketku">' + (d.kosong ? 'Kelola kelas kosong' : 'Lihat daftar') + '</button>');
+  }
+  const tugas = d.tugas_pengganti || [];
+  if (tugas.length) {
+    html += '<div class="card" style="border-color:#c4b5fd;background:#faf5ff"><div class="ch"><span style="display:inline-flex;gap:8px;align-items:center">' + ico('swap') + ' Tugas mengganti kelas (' + tugas.length + ')</span></div><div class="slots">' + tugas.map((it) => {
+      const c = slotCalc(it, n.min, s);
+      let color = '#cbd5e1', status = '', action = '', hint = '';
+      if (c.state === 'izin') { color = '#3b82f6'; status = chip('Izin hari ini', 'izin'); hint = 'Anda sedang izin, hubungi guru piket agar penggantinya dialihkan.'; }
+      else if (c.state === 'sudah') {
+        color = '#16a34a'; status = chip('Hadir sebagai pengganti', 'hadir') + ' <span class="muted sm">pukul ' + esc(cut5(it.presensi.jam_presensi)) + '</span>';
+        action = '<button class="btn sm ' + (it.jurnal ? 'ghost' : '') + '" data-act="isiJurnalPeng" data-id="' + it.id_pengganti + '">' + ico('book', 'sm') + (it.jurnal ? ' Ubah Jurnal' : ' Isi Jurnal') + '</button>';
+        hint = it.jurnal ? 'Jurnal sudah terisi' : 'Jurnal belum diisi';
+      } else if (c.state === 'belum_buka') { status = chip('Belum dibuka', 'belum'); hint = 'Presensi dibuka pukul ' + c.buka; }
+      else if (c.state === 'selesai') { color = '#94a3b8'; status = chip('Terlewat', 'belum'); hint = 'Waktu kelas ini sudah berakhir tanpa presensi pengganti.'; }
+      else {
+        color = '#7c3aed'; status = chip('Presensi dibuka', 'hadir');
+        const why = slotReason(ev, s);
+        action = '<button class="btn" data-act="presensiPeng" data-id="' + it.id_pengganti + '"' + (why ? ' disabled' : '') + '>' + ico('check', 'sm') + ' Presensi sebagai Pengganti</button>';
+        hint = why || 'Presensi pengganti selalu tercatat Hadir selama kelas berlangsung';
+      }
+      return '<div class="slot" style="--c:' + color + '"><div class="jk"><div>' + esc(it.jam_ke || '-') + '<small>JAM</small></div></div><div class="inf"><b>' + esc(it.mapel) + ' \u00b7 ' + esc(it.kelas) + '</b><span class="muted">' + esc(it.jam_mulai) + '\u2013' + esc(it.jam_selesai) + ' \u00b7 menggantikan ' + esc(it.guru_asli) + '</span>' + (it.alasan ? '<span class="muted sm">' + esc(it.alasan) + '</span>' : '') + '</div><div class="st">' + status + action + (hint ? '<div class="hint">' + esc(hint) + '</div>' : '') + '</div></div>';
+    }).join('') + '</div></div>';
+  }
+  box.innerHTML = html;
+}
+function drawWeek() {
+  const box = $('#tabMinggu');
+  if (!box) return;
+  const w = S.cache.week || [];
+  box.innerHTML = w.length ? '<div class="daygrid">' + HARI7.map((h) => {
+    const items = w.filter((x) => x.hari === h);
+    if (!items.length) return '';
+    return '<div class="daycol"><h4>' + h + (h === HARI0[nowJ().dow] ? ' \u00b7 hari ini' : '') + '</h4>' + items.map((x) => '<div class="it"><b>' + esc(x.mapel) + ' \u00b7 ' + esc(x.kelas) + '</b><span class="muted sm">Jam ke-' + esc(x.jam_ke || '-') + ' \u00b7 ' + esc(x.jam_mulai) + '\u2013' + esc(x.jam_selesai) + '</span></div>').join('') + '</div>';
+  }).join('') + '</div>' : '<div class="card"><div class="empty">Belum ada jadwal untuk Anda. Hubungi admin sekolah.</div></div>';
+}
+async function reloadHari() {
+  const d = await callQ('jadwalHariIni');
+  syncClock(d.waktu); S.settings = d.pengaturan; S.cache.hari = d;
+  drawGps(); drawSlots();
+}
+P.beranda = async (el) => {
+  const [d, week] = await Promise.all([callQ('jadwalHariIni'), callQ('listJadwal', {})]);
+  syncClock(d.waktu); S.settings = d.pengaturan; S.sekolah = d.pengaturan.nama_sekolah; S.cache.hari = d; S.cache.week = week;
+  const nama = S.user.nama.split(',')[0];
+  el.innerHTML = '<div class="hero"><div><h3>Halo, ' + esc(nama) + '</h3><p>' + esc(fmtTglHari(d.waktu.date)) + ' \u00b7 ' + esc(d.pengaturan.nama_sekolah) + '</p></div><div class="big" id="bClock"></div></div>' +
+    (d.izin ? alertBox('', 'Anda memiliki izin <b>' + esc(d.izin.jenis) + '</b> yang disetujui untuk hari ini. Presensi tidak diperlukan.') : '') +
+    '<div class="card" id="gpsBox"></div><div id="pengBox"></div><div class="tabs"><button class="on" data-act="tab" data-t="hari">Jadwal hari ini</button><button data-act="tab" data-t="minggu">Jadwal mingguan</button></div><div id="tabHari"></div><div id="tabMinggu" class="hidden"></div>';
+  GPS.redraw = () => { drawGps(); drawSlots(); };
+  drawGps(); drawSlots(); drawWeek();
+  gpsAutoInit();
+  let lastMin = -1;
+  clearInterval(slotTimer);
+  slotTimer = setInterval(() => {
+    const n = nowJ(), c = $('#bClock');
+    if (c) c.textContent = n.time + ':' + n.sec;
+    if (n.min !== lastMin) { lastMin = n.min; drawSlots(); }
+  }, 1000);
+};
+ACT.tab = (b) => {
+  const t = b.getAttribute('data-t');
+  $$('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
+  $('#tabHari').classList.toggle('hidden', t !== 'hari'); $('#tabMinggu').classList.toggle('hidden', t !== 'minggu');
+};
+ACT.gpsOn = () => gpsStart();
+ACT.sim = (b) => gpsSimSet(b.getAttribute('data-m'));
+ACT.presensi = async (b) => {
+  const id = b.getAttribute('data-id');
+  const it = S.cache.hari.items.find((x) => x.id_jadwal === id);
+  if (!it) return;
+  busy(1);
+  let pos;
+  try { pos = await gpsFresh(); } catch (e) { busy(-1); toast(e.message, 'err'); return; }
+  busy(-1);
+  try {
+    const r = await call('presensi', { id_jadwal: id, lat: pos.lat, lng: pos.lng, akurasi: pos.acc });
+    toast('Presensi ' + r.status + ' tercatat pukul ' + cut5(r.jam_presensi) + ' (jarak ' + r.jarak_m + ' m dari titik sekolah).');
+    await reloadHari();
+    jurnalModal({ id_jadwal: id, tanggal: S.cache.hari.waktu.date, kelas: it.kelas, mapel: it.mapel, jam: it.jam_mulai + '\u2013' + it.jam_selesai });
+  } catch (e) { toast(e.message, 'err'); await reloadHari().catch(() => {}); }
+};
+ACT.presensiPeng = async (b) => {
+  const id = b.getAttribute('data-id');
+  const it = (S.cache.hari.tugas_pengganti || []).find((x) => x.id_pengganti === id);
+  if (!it) return;
+  busy(1);
+  let pos;
+  try { pos = await gpsFresh(); } catch (e) { busy(-1); toast(e.message, 'err'); return; }
+  busy(-1);
+  try {
+    const r = await call('presensiPengganti', { id_pengganti: id, lat: pos.lat, lng: pos.lng, akurasi: pos.acc });
+    toast('Presensi pengganti tercatat pukul ' + cut5(r.jam_presensi) + ' (jarak ' + r.jarak_m + ' m dari titik sekolah).');
+    await reloadHari();
+    jurnalModal({ id_jadwal: it.id_jadwal, id_pengganti: id, guru_asli: it.guru_asli, tanggal: S.cache.hari.waktu.date, kelas: it.kelas, mapel: it.mapel, jam: it.jam_mulai + '\u2013' + it.jam_selesai });
+  } catch (e) { toast(e.message, 'err'); await reloadHari().catch(() => {}); }
+};
+ACT.isiJurnalPeng = async (b) => {
+  const id = b.getAttribute('data-id'), it = (S.cache.hari.tugas_pengganti || []).find((x) => x.id_pengganti === id), t = S.cache.hari.waktu.date;
+  if (!it) return;
+  const d = await call('listJurnal', { from: t, to: t });
+  const ex = d.rows.find((j) => j.id_pengganti === id);
+  jurnalModal({ id_jadwal: it.id_jadwal, id_pengganti: id, guru_asli: it.guru_asli, tanggal: t, kelas: it.kelas, mapel: it.mapel, jam: it.jam_mulai + '\u2013' + it.jam_selesai }, ex || {});
+};
+ACT.simJam = async () => {
+  if (!IS_PREVIEW) return;
+  const m = toMin(($('#simJam') || {}).value);
+  if (!isFinite(m)) { toast('Isi jam dengan format JJ:MM.', 'err'); return; }
+  const ts = PreviewBackend.info().ts, d0 = Math.floor((ts + 7 * 3600000) / 86400000) * 86400000 - 7 * 3600000;
+  PreviewBackend.jumpTo(d0 + m * 60000);
+  syncClock(PreviewBackend.info());
+  await reloadHari();
+  toast('Jam simulasi diatur ke ' + fmtMin(m) + ' WIB.');
+};
+ACT.simJamReset = async () => {
+  if (!IS_PREVIEW) return;
+  PreviewBackend.resetClock();
+  syncClock(PreviewBackend.info());
+  await reloadHari();
+  toast('Jam simulasi dikembalikan ke jam awal pratinjau.');
+};
+ACT.isiJurnal = async (b) => {
+  const id = b.getAttribute('data-id'), it = S.cache.hari.items.find((x) => x.id_jadwal === id), t = S.cache.hari.waktu.date;
+  if (!it) return;
+  const d = await call('listJurnal', { from: t, to: t });
+  const ex = d.rows.find((j) => j.id_jadwal === id && !j.id_pengganti);
+  jurnalModal({ id_jadwal: id, tanggal: t, kelas: it.kelas, mapel: it.mapel, jam: it.jam_mulai + '\u2013' + it.jam_selesai }, ex || {});
+};
+
+/* ============================ GURU: IZIN, RIWAYAT, PROFIL ============================ */
+P.izinku = async (el) => {
+  const list = await callQ('listIzin', {});
+  el.innerHTML = pageHead('Pengajuan Izin', 'Ajukan izin bila tidak bisa mengajar. Setelah disetujui admin, jadwal pada tanggal tersebut tercatat sebagai Izin (bukan Tidak Hadir).', '<button class="btn" data-act="ajukanIzin">' + ico('plus', 'sm') + ' Ajukan Izin</button>') +
+    '<div class="card">' + tbl('izinku', izinCols(false), list, { size: 15, empty: 'Belum ada pengajuan izin.' }) + '</div>';
+  tblDraw('izinku');
+};
+ACT.ajukanIzin = () => formModal({ title: 'Ajukan Izin', fields: izinFields(false), submitText: 'Kirim Pengajuan', onSubmit: async (v) => { await api('ajukanIzin', v); toast('Pengajuan izin terkirim, menunggu persetujuan admin.'); go('izinku'); } });
+P.riwayat = async (el) => {
+  const t = today();
+  el.innerHTML = pageHead('Riwayat Presensi', 'Rekap kehadiran Anda per jadwal. Jadwal yang lewat tanpa presensi dan tanpa izin disetujui dihitung Tidak Hadir.') +
+    '<div class="card"><form class="filters" data-form="riwayat">' + fld('Dari', dateIn('from', monthStart(t))) + fld('Sampai', dateIn('to', t)) + '<div class="btnrow"><button class="btn" type="submit">Tampilkan</button></div></form></div><div id="rwOut"></div>';
+  FORMS.riwayat = async (f) => {
+    const q = {}; $$('input', f).forEach((i) => { q[i.name] = i.value; });
+    try {
+      const d = await call('laporan', q), T = d.total;
+      const cols = [
+        { h: 'Tanggal', f: (x) => '<b>' + esc(x.hari) + '</b><div class="muted sm">' + fmtTgl(x.tanggal) + '</div>', s: (x) => x.tanggal + ' ' + x.hari, c: 'nw' }, { h: 'Kelas', k: 'kelas', c: 'nw' }, { h: 'Mapel', k: 'mapel' }, { h: 'Waktu', f: waktuTd, c: 'nw' },
+        { h: 'Status', f: (x) => stChip(x.status), k: 'status', c: 'nw' }, { h: 'Presensi', f: (x) => x.jam_presensi ? esc(cut5(x.jam_presensi)) : '<span class="muted">-</span>', c: 'nw' }, { h: 'Jurnal', f: (x) => jrChip(x.jurnal), c: 'nw' }, { h: 'Pengganti', f: (x) => x.pengganti ? esc(x.pengganti) : '<span class="muted">-</span>', k: 'pengganti' }, { h: 'Keterangan', f: (x) => '<div class="clip">' + esc(x.keterangan || '') + '</div>', k: 'keterangan' }
+      ];
+      const rows = d.rows.slice().reverse();
+      $('#rwOut', el).innerHTML = '<div class="stats">' + stat('Total jadwal', T.total, '#0f766e') + stat('Hadir', T.hadir, '#16a34a') + stat('Terlambat', T.terlambat, '#f59e0b') + stat('Izin', T.izin, '#3b82f6') + stat('Tidak hadir', T.tidak_hadir, '#dc2626') + stat('% Kehadiran', T.persen + '%', '#14b8a6') + '</div><div class="card">' + tbl('riwayat', cols, rows, { size: 15, empty: 'Belum ada data pada periode ini.' }) + '</div>';
+      tblDraw('riwayat');
+    } catch (e) { toast(e.message, 'err'); }
+  };
+  FORMS.riwayat($('form', el));
+};
+P.piketku = async (el) => {
+  const t = today();
+  const [list, d, lap] = await Promise.all([callQ('listPiket'), callQ('jadwalHariIni'), callQ('laporan', { from: addDaysStr(t, -30), to: addDaysStr(t, 14), status: 'pengganti' })]);
+  syncClock(d.waktu); S.settings = d.pengaturan;
+  const me = S.user.username;
+  const cols = [
+    { h: 'Tanggal', f: (x) => '<b>' + esc(x.hari) + '</b><div class="muted sm">' + fmtTgl(x.tanggal) + '</div>', s: (x) => x.tanggal + ' ' + x.hari, c: 'nw' },
+    { h: 'Kelas / Mapel', f: (x) => esc(x.kelas) + '<div class="muted sm">' + esc(x.mapel) + ' \u00b7 ' + esc(x.jam_mulai) + '\u2013' + esc(x.jam_selesai) + '</div>', s: (x) => x.kelas + ' ' + x.mapel },
+    { h: 'Peran saya', f: (x) => x.username_pengganti === me ? '<b>Mengganti</b><div class="muted sm">' + esc(x.nama_asli) + '</div>' : '<b>Digantikan</b><div class="muted sm">oleh ' + esc(x.nama_pengganti) + '</div>', s: (x) => x.nama_asli + ' ' + x.nama_pengganti },
+    { h: 'Status', f: (x) => stChip(x.status), k: 'status', c: 'nw' },
+    { h: 'Jurnal', f: (x) => x.username_pengganti === me ? jrChip(x.jurnal) : '<span class="muted">-</span>', c: 'nw' }
+  ];
+  el.innerHTML = pageHead('Piket & Pengganti', 'Jadwal guru piket dan penggantian kelas. Guru piket menunjuk guru pengganti untuk kelas yang ditinggal; guru yang ditunjuk presensi dan mengisi jurnal dari Beranda.') +
+    (d.piket ? alertBox('ok', '<b>Anda bertugas piket hari ini.</b> Tunjuk guru pengganti untuk kelas yang ditinggal di bawah ini.') : alertBox('', 'Anda tidak bertugas piket hari ini. Daftar kelas kosong hanya dapat dikelola oleh guru piket dan admin.')) +
+    '<div class="card"><div class="ch">Jadwal guru piket</div>' + piketGrid(list, false) + '</div>' +
+    (d.piket ? '<div class="card"><div class="ch">Kelas yang ditinggal hari ini</div><div id="ksOut"></div></div>' : '') +
+    '<div class="card"><div class="ch">Penggantian yang melibatkan saya<span class="muted sm">30 hari terakhir dan 14 hari ke depan</span></div>' + tbl('pgku', cols, lap.rows.slice().reverse(), { size: 10, empty: 'Belum ada penggantian yang melibatkan Anda.' }) + '</div>';
+  tblDraw('pgku');
+  if (d.piket) await loadKosong();
+};
+P.profil = async (el) => {
+  const d = await callQ('me');
+  const u = d.user;
+  el.innerHTML = pageHead('Profil & Password', 'Data akun Anda. Untuk mengubah nama, NIP, atau nomor HP, hubungi admin sekolah.') +
+    '<div class="card" style="max-width:520px"><div class="ch">Data akun</div><dl class="kv"><dt>Nama</dt><dd><b>' + esc(u.nama) + '</b></dd><dt>Username</dt><dd>' + esc(u.username) + '</dd><dt>NIP</dt><dd>' + esc(u.nip || '-') + '</dd><dt>No. HP</dt><dd>' + esc(u.no_hp || '-') + '</dd><dt>Sekolah</dt><dd>' + esc(d.pengaturan.nama_sekolah) + '</dd></dl></div>' + passwordCard();
+};
+
+/* ============================ PENGENDALI KLIK, FORM, & MULAI ============================ */
+ACT.nav = (b) => go(b.getAttribute('data-p'));
+ACT.toggleNav = () => $('#pgShell').classList.toggle('open');
+ACT.closeNav = () => $('#pgShell').classList.remove('open');
+ACT.reload = () => go(S.page);
+ACT.logout = async () => {
+  try { await api('logout'); } catch (e) { /* abaikan */ }
+  showLogin('Anda telah keluar.');
+};
+ACT.tpage = (b) => { const t = TB[b.getAttribute('data-id')]; if (t) { t.page += +b.getAttribute('data-d'); tblDraw(b.getAttribute('data-id')); } };
+ACT.demo = (b) => { $('#lgU').value = b.getAttribute('data-u'); $('#lgP').value = 'edudigital'; $('#lgP').focus(); };
+ACT.pwtoggle = (b) => { const i = $('#lgP'); i.type = i.type === 'password' ? 'text' : 'password'; b.setAttribute('aria-label', i.type === 'password' ? 'Tampilkan password' : 'Sembunyikan password'); };
+ACT.mclose = (b) => { const mb = b.closest('.mb'); if (mb && mb._m) mb._m.close(); };
+ACT.msubmit = (b) => { const mb = b.closest('.mb'); if (mb && mb._m && mb._m.submit) mb._m.submit(); };
+ACT.myes = (b) => { const mb = b.closest('.mb'); if (mb && mb._yes) mb._yes(); };
+
+(function bindEvents() {
+  const root = $('#pgRoot');
+  root.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-act]');
+    if (!t || !root.contains(t)) return;
+    const fn = ACT[t.getAttribute('data-act')];
+    if (!fn) return;
+    Promise.resolve().then(() => fn(t, e)).catch((err) => toast(err && err.message ? err.message : 'Terjadi kesalahan.', 'err'));
+  });
+  root.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('a[data-act]')) { e.preventDefault(); e.target.click(); }
+  });
+  root.addEventListener('change', (e) => {
+    const n = e.target.getAttribute && e.target.getAttribute('data-chg');
+    if (n && ACT[n]) Promise.resolve().then(() => ACT[n](e.target, e)).catch((err) => toast(err && err.message ? err.message : 'Terjadi kesalahan.', 'err'));
+  });
+  root.addEventListener('submit', (e) => {
+    const n = e.target.getAttribute && e.target.getAttribute('data-form');
+    if (n && FORMS[n]) { e.preventDefault(); Promise.resolve().then(() => FORMS[n](e.target)).catch((err) => toast(err.message, 'err')); }
+  });
+})();
+
+(async function boot() {
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+  S.booting = true;
+  busy(1);
+  try { const pi = await api('publicInfo'); S.sekolah = pi.nama_sekolah; S.logo = pi.logo || ''; } catch (e) { /* belum terhubung */ }
+  let restored = false;
+  const saved = Store.get('pgm_s');
+  if (saved) {
+    try { S.token = JSON.parse(saved).t; const d = await api('me'); S.user = d.user; S.settings = d.pengaturan; S.sekolah = d.pengaturan.nama_sekolah; S.logo = d.logo || ''; syncClock(d.waktu); restored = true; } catch (e) { S.token = null; Store.del('pgm_s'); }
+  }
+  S.booting = false;
+  busy(-1);
+  if (restored) { await enterApp(); return; }
+  showLogin(!IS_PREVIEW && /URL_DEPLOY/.test(GAS_URL) ? 'Konfigurasi belum lengkap: isi GAS_URL di bagian atas kode dengan URL Web App hasil deploy Google Apps Script.' : '');
+})();
+
+})();
+</script>
+
+<script>
+/* PWA: pendaftaran service worker dan tombol "Pasang Aplikasi" */
+(function () {
+  'use strict';
+  var KUNCI = 'pgPwaTunda';
+  var TUNDA_MS = 7 * 24 * 3600 * 1000;
+  var evt = null;
+
+  function simpan(v) { try { localStorage.setItem(KUNCI, String(v)); } catch (e) { /* penyimpanan diblokir */ } }
+  function ditunda() { try { var v = +localStorage.getItem(KUNCI); return v && Date.now() - v < TUNDA_MS; } catch (e) { return false; } }
+  function terpasang() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
+  function iosSafari() {
+    var ua = navigator.userAgent || '';
+    var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    return ios && /safari/i.test(ua) && !/crios|fxios|edgios/i.test(ua);
+  }
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () { /* tanpa service worker aplikasi tetap berjalan */ }); });
+  }
+
+  function tutup(catat) {
+    var el = document.getElementById('pgPwa');
+    if (el) el.remove();
+    if (catat) simpan(Date.now());
+  }
+
+  function tampil(teks, tombol, aksi) {
+    if (document.getElementById('pgPwa') || terpasang() || ditunda()) return;
+    var box = document.createElement('div');
+    box.id = 'pgPwa';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'Pasang aplikasi');
+    box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:10px 10px 10px 16px;border-radius:16px;background:#0f766e;color:#fff;box-shadow:0 10px 30px rgba(15,23,42,.35);font:600 13px/1.35 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+    var t = document.createElement('span');
+    t.textContent = teks;
+    t.style.cssText = 'flex:1;min-width:0';
+    box.appendChild(t);
+    if (tombol) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = tombol;
+      b.style.cssText = 'border:0;border-radius:999px;padding:7px 14px;background:#fff;color:#0f766e;font:700 13px/1 inherit;cursor:pointer';
+      b.addEventListener('click', aksi);
+      box.appendChild(b);
+    }
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.textContent = '\u00d7';
+    x.setAttribute('aria-label', 'Tutup');
+    x.style.cssText = 'border:0;background:transparent;color:#fff;font:400 22px/1 inherit;padding:2px 8px;cursor:pointer';
+    x.addEventListener('click', function () { tutup(true); });
+    box.appendChild(x);
+    document.body.appendChild(box);
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    evt = e;
+    tampil('Pasang Presensi Guru di layar utama', 'Pasang', function () {
+      if (!evt) return;
+      var p = evt;
+      evt = null;
+      tutup(false);
+      p.prompt();
+      if (p.userChoice && p.userChoice.then) p.userChoice.then(function (r) { if (!r || r.outcome !== 'accepted') simpan(Date.now()); });
+    });
+  });
+
+  window.addEventListener('appinstalled', function () { evt = null; tutup(false); });
+
+  window.addEventListener('load', function () {
+    if (iosSafari()) setTimeout(function () { tampil('Untuk memasang: ketuk ikon Bagikan, lalu Tambahkan ke Layar Utama', '', null); }, 1500);
+  });
+})();
+
+</script>
+</body>
+</html>
