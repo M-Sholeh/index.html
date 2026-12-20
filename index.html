@@ -1,614 +1,1205 @@
 <!DOCTYPE html>
-<html lang="en" translate="no" class="notranslate">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google" content="notranslate">
-    <title>Ujian Bahasa Inggris Kelas XI SMK</title>
-    <style>
-        :root {
-            --primary: #1e40af;
-            --primary-hover: #1d4ed8;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text: #0f172a;
-            --border: #e2e8f0;
-        }
-
-        * {
-            box-sizing: border-box;
-            user-select: none;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-        }
-
-        body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 20px;
-            line-height: 1.5;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        }
-
-        .header {
-            text-align: center;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 20px;
-            margin-bottom: 25px;
-        }
-
-        .header h1 {
-            color: var(--primary);
-            margin: 0 0 10px 0;
-            font-size: 1.8rem;
-        }
-
-        .header p {
-            color: #64748b;
-            margin: 0;
-            font-size: 0.95rem;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: #334155;
-        }
-
-        input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 1rem;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        input[type="text"]:focus {
-            border-color: var(--primary);
-        }
-
-        .btn {
-            background-color: var(--primary);
-            color: white;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-            transition: background-color 0.2s;
-        }
-
-        .btn:hover {
-            background-color: var(--primary-hover);
-        }
-
-        .btn-success {
-            background-color: #16a34a;
-        }
-
-        .btn-success:hover {
-            background-color: #15803d;
-        }
-
-        .btn-secondary {
-            background-color: #475569;
-            margin-top: 10px;
-        }
-
-        .btn-secondary:hover {
-            background-color: #334155;
-        }
-
-        #quiz-section {
-            display: none;
-        }
-
-        .question-card {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .question-text {
-            font-weight: 600;
-            font-size: 1.05rem;
-            margin-bottom: 15px;
-        }
-
-        .options-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .option-item {
-            margin-bottom: 10px;
-        }
-
-        .option-label {
-            display: flex;
-            align-items: center;
-            padding: 10px 15px;
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .option-label:hover {
-            border-color: var(--primary);
-            background: #eff6ff;
-        }
-
-        .option-label input {
-            margin-right: 12px;
-            transform: scale(1.2);
-        }
-
-        #result-section {
-            display: none;
-            text-align: center;
-        }
-
-        .score-box {
-            background: #f0fdf4;
-            border: 2px solid #22c55e;
-            padding: 25px;
-            border-radius: 12px;
-            margin: 20px 0;
-        }
-
-        .score-number {
-            font-size: 3.5rem;
-            font-weight: 800;
-            color: #15803d;
-        }
-
-        .teacher-panel {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 2px dashed var(--border);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
-
-        th, td {
-            border: 1px solid var(--border);
-            padding: 10px;
-            text-align: left;
-            font-size: 0.9rem;
-        }
-
-        th {
-            background: #f1f5f9;
-        }
-
-        #warning-modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8);
-            z-index: 9999;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            text-align: center;
-        }
-
-        .modal-content {
-            background: #dc2626;
-            padding: 30px;
-            border-radius: 12px;
-            max-width: 400px;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presensi Guru Mata Pelajaran</title>
+<meta name="description" content="Presensi guru per mata pelajaran dengan GPS di area sekolah, jadwal mengajar, jurnal kelas, dan laporan.">
+<meta name="theme-color" content="#0f766e">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Presensi Guru">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
-<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onpaste="return false;">
+<body style="margin:0">
+<script>
+// KONFIGURASI APLIKASI
+// Isi GAS_URL dengan URL Web App Google Apps Script (berakhiran /exec). Biarkan IS_PREVIEW = false.
+const IS_PREVIEW = false;
+const GAS_URL = "URL_DEPLOY_GAS_ANDA_DISINI";
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+#pgRoot{--pri:#0f766e;--pri-d:#115e59;--pri-l:#ccfbf1;--pri-xl:#f0fdfa;--acc:#f59e0b;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--card:#fff;--ok:#16a34a;--ok-l:#dcfce7;--warn:#b45309;--warn-l:#fef3c7;--bad:#dc2626;--bad-l:#fee2e2;--info:#1d4ed8;--info-l:#dbeafe;--side:#0b2530;--r:14px;position:fixed;top:0;left:0;width:100%;height:100%;z-index:2147483647;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.5;-webkit-text-size-adjust:100%;text-align:left}
+#pgRoot *,#pgRoot *::before,#pgRoot *::after{box-sizing:border-box}
+#pgRoot h1,#pgRoot h2,#pgRoot h3,#pgRoot h4,#pgRoot p{margin:0;padding:0;border:0;background:none;color:inherit;font-family:inherit;letter-spacing:normal;text-transform:none}
+#pgRoot a{color:var(--pri);text-decoration:none}
+#pgRoot button,#pgRoot input,#pgRoot select,#pgRoot textarea{font-family:inherit;font-size:14px;color:var(--ink);margin:0}
+#pgRoot .hidden{display:none!important}
+#pgRoot .muted{color:var(--muted)}
+#pgRoot .sm{font-size:12px}
+#pgRoot .b{font-weight:700}
+#pgRoot .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+#pgRoot .ico.sm{width:16px;height:16px}
+#pgRoot .login{position:absolute;inset:0;display:flex;overflow:auto;background:#fff}
+#pgRoot .login-art{flex:1.1;position:relative;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(1200px 600px at 10% -10%,#14b8a6 0,transparent 60%),radial-gradient(900px 500px at 100% 100%,#0e7490 0,transparent 55%),linear-gradient(160deg,#0b2530,#0f3d44);overflow:hidden}
+#pgRoot .login-art::after{content:"";position:absolute;right:-120px;top:20%;width:420px;height:420px;border-radius:50%;border:60px solid rgba(255,255,255,.05)}
+#pgRoot .login-art h1{font-size:38px;line-height:1.15;font-weight:800;max-width:460px;letter-spacing:-.02em}
+#pgRoot .login-art p{opacity:.85;max-width:440px;margin-top:14px;font-size:15px}
+#pgRoot .feat{display:grid;gap:12px;margin-top:28px;max-width:440px;position:relative;z-index:1}
+#pgRoot .feat div{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.08);padding:12px 14px;border-radius:12px;backdrop-filter:blur(4px);font-size:13px}
+#pgRoot .login-form{flex:1;display:flex;align-items:center;justify-content:center;padding:32px;min-width:0}
+#pgRoot .login-card{width:100%;max-width:400px}
+#pgRoot .login-card h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+#pgRoot .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#14b8a6,#0f766e);display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(15,118,110,.35);flex:none}
+#pgRoot .logo .ico{width:26px;height:26px}
+#pgRoot .logo.has{background:#fff;padding:3px;box-shadow:0 4px 14px rgba(15,23,42,.22);border:1px solid rgba(15,23,42,.08)}
+#pgRoot .logo img{width:100%;height:100%;object-fit:contain;display:block;border-radius:inherit}
+#pgRoot .demo{margin-top:18px;border:1px dashed #99f6e4;background:var(--pri-xl);border-radius:12px;padding:12px;font-size:12.5px}
+#pgRoot .demo button{margin:6px 6px 0 0}
+#pgRoot label.l{display:block;font-weight:600;font-size:12.5px;margin:0 0 5px;color:#334155}
+#pgRoot .inp,#pgRoot select.inp,#pgRoot textarea.inp{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;outline:none;transition:border .15s,box-shadow .15s;min-height:42px;display:block}
+#pgRoot textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
+#pgRoot .inp:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(20,184,166,.2)}
+#pgRoot .inp[readonly]{background:#f8fafc;color:#475569}
+#pgRoot .inp.sm{min-height:36px;padding:7px 10px;font-size:13px}
+#pgRoot .fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+#pgRoot .fg .full{grid-column:1/-1}
+#pgRoot .help{font-size:11.5px;color:var(--muted);margin-top:4px}
+#pgRoot .pw{position:relative}
+#pgRoot .pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;padding:6px 8px;cursor:pointer;color:var(--muted)}
+#pgRoot .ferr{background:var(--bad-l);color:#991b1b;padding:9px 12px;border-radius:10px;font-size:13px;margin-bottom:12px}
+#pgRoot .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+#pgRoot .filters>div{min-width:140px;flex:1 1 140px;max-width:240px}
+#pgRoot .filters .btnrow{flex:0 0 auto;display:flex;gap:8px;min-width:0}
+#pgRoot .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--pri);background:var(--pri);color:#fff;padding:9px 16px;border-radius:10px;font-weight:700;cursor:pointer;min-height:40px;transition:background .15s,transform .05s,box-shadow .15s;white-space:nowrap;line-height:1.2}
+#pgRoot .btn:hover{background:var(--pri-d)}
+#pgRoot .btn:active{transform:translateY(1px)}
+#pgRoot .btn:disabled,#pgRoot .btn.dis{opacity:.5;cursor:not-allowed;pointer-events:none}
+#pgRoot .btn.ghost{background:#fff;color:var(--pri-d);border-color:#cbd5e1}
+#pgRoot .btn.ghost:hover{background:var(--pri-xl);border-color:var(--pri)}
+#pgRoot .btn.danger{background:#fff;color:var(--bad);border-color:#fca5a5}
+#pgRoot .btn.danger:hover{background:var(--bad-l)}
+#pgRoot .btn.warn{background:#fff;color:var(--warn);border-color:#fcd34d}
+#pgRoot .btn.sm{min-height:32px;padding:5px 10px;font-size:12px;border-radius:8px}
+#pgRoot .btn.block{width:100%}
+#pgRoot .btn.lg{min-height:46px;font-size:15px}
+#pgRoot .acts{display:flex;gap:6px;flex-wrap:wrap}
+#pgRoot .chip{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;background:#f1f5f9;color:#475569}
+#pgRoot .chip.hadir{background:var(--ok-l);color:#166534}
+#pgRoot .chip.terlambat{background:var(--warn-l);color:var(--warn)}
+#pgRoot .chip.izin{background:var(--info-l);color:var(--info)}
+#pgRoot .chip.tidak{background:var(--bad-l);color:#991b1b}
+#pgRoot .chip.belum{background:#f1f5f9;color:#475569}
+#pgRoot .dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+#pgRoot .shell{position:absolute;inset:0;display:flex}
+#pgRoot .side{width:262px;flex:none;background:linear-gradient(180deg,var(--side),#0d3340);color:#cbd5e1;display:flex;flex-direction:column;z-index:30;transition:transform .25s}
+#pgRoot .side-h{padding:20px 18px 14px;display:flex;gap:12px;align-items:center;color:#fff}
+#pgRoot .side-h .logo{width:40px;height:40px;border-radius:12px}
+#pgRoot .side-h b{display:block;font-size:15px;line-height:1.2}
+#pgRoot .side-h span{font-size:11.5px;opacity:.7;display:block;line-height:1.3;max-width:160px}
+#pgRoot .nav{flex:1;overflow:auto;padding:8px 12px}
+#pgRoot .nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:#cbd5e1;font-weight:600;cursor:pointer;margin-bottom:2px;position:relative}
+#pgRoot .nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+#pgRoot .nav a.on{background:rgba(20,184,166,.18);color:#fff}
+#pgRoot .nav a.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:#2dd4bf}
+#pgRoot .side-f{padding:14px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:10px;align-items:center}
+#pgRoot .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#14b8a6,#0e7490);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+#pgRoot .side-f .who{flex:1;min-width:0}
+#pgRoot .side-f .who b{display:block;color:#fff;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pgRoot .side-f .who span{font-size:11.5px;opacity:.7;text-transform:capitalize}
+#pgRoot .side-f button{background:rgba(255,255,255,.08);border:0;color:#fff;padding:8px;border-radius:8px;cursor:pointer;display:grid;place-items:center}
+#pgRoot .side-f button:hover{background:rgba(220,38,38,.5)}
+#pgRoot .main{flex:1;min-width:0;display:flex;flex-direction:column}
+#pgRoot .top{height:60px;flex:none;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 20px}
+#pgRoot .top h2{font-size:17px;font-weight:800;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pgRoot .burger{display:none;border:0;background:#f1f5f9;border-radius:10px;width:40px;height:40px;place-items:center;cursor:pointer}
+#pgRoot .clock{font-variant-numeric:tabular-nums;font-weight:700;background:var(--pri-xl);color:var(--pri-d);padding:6px 12px;border-radius:999px;font-size:13px;white-space:nowrap}
+#pgRoot .pv{background:#fef3c7;color:#92400e;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+#pgRoot .content{flex:1;overflow:auto;padding:22px;-webkit-overflow-scrolling:touch}
+#pgRoot .content>.wrap{max-width:1180px;margin:0 auto}
+#pgRoot .scrim{position:absolute;inset:0;background:rgba(2,6,23,.5);z-index:25;display:none}
+#pgRoot .ph{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+#pgRoot .ph h3{font-size:22px;font-weight:800;letter-spacing:-.01em}
+#pgRoot .ph p{color:var(--muted);margin-top:2px}
+#pgRoot .ph .acts{align-items:center}
+#pgRoot .card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04);padding:18px;margin-bottom:16px;min-width:0}
+#pgRoot .card>h4,#pgRoot .card .ch{font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+#pgRoot .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#pgRoot .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+#pgRoot .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;position:relative;overflow:hidden}
+#pgRoot .stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,#94a3b8)}
+#pgRoot .stat small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+#pgRoot .stat b{display:block;font-size:28px;line-height:1.15;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+#pgRoot .alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;margin-bottom:14px;font-size:13.5px;background:var(--info-l);color:#1e3a8a}
+#pgRoot .alert.warn{background:var(--warn-l);color:#78350f}
+#pgRoot .alert.bad{background:var(--bad-l);color:#7f1d1d}
+#pgRoot .alert.ok{background:var(--ok-l);color:#14532d}
+#pgRoot .alert .btn{margin-left:auto;align-self:center}
+#pgRoot .bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#e2e8f0;margin:6px 0 4px}
+#pgRoot .bar i{display:block;height:100%}
+#pgRoot .empty{text-align:center;color:var(--muted);padding:28px 10px}
+#pgRoot .kv{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:13.5px}
+#pgRoot .kv dt{color:var(--muted);font-weight:600}
+#pgRoot .kv dd{margin:0;word-break:break-word}
+#pgRoot .tabs{display:inline-flex;background:#e2e8f0;border-radius:12px;padding:4px;gap:4px;margin-bottom:14px;max-width:100%;overflow:auto}
+#pgRoot .tabs button{border:0;background:none;padding:8px 16px;border-radius:9px;font-weight:700;color:#475569;cursor:pointer;white-space:nowrap}
+#pgRoot .tabs button.on{background:#fff;color:var(--pri-d);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+#pgRoot .seg{display:inline-flex;background:#fff;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden}
+#pgRoot .seg button{border:0;background:#fff;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;color:#475569}
+#pgRoot .seg button.on{background:var(--pri);color:#fff}
+#pgRoot .tbl-tools{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+#pgRoot .tbl-tools .inp{max-width:260px}
+#pgRoot .tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+#pgRoot table{width:100%;border-collapse:collapse;background:#fff;margin:0;border:0}
+#pgRoot th{background:#f8fafc;text-align:left;font-size:12px;font-weight:800;color:#475569;padding:10px 12px;white-space:nowrap;border:0;border-bottom:1px solid var(--line);position:sticky;top:0}
+#pgRoot td{padding:10px 12px;border:0;border-bottom:1px solid #f1f5f9;vertical-align:top;font-size:13.5px;background:#fff}
+#pgRoot tr:last-child td{border-bottom:0}
+#pgRoot tbody tr:hover td{background:#f8fffe}
+#pgRoot td.nw{white-space:nowrap}
+#pgRoot td.num,#pgRoot th.num{text-align:right;font-variant-numeric:tabular-nums}
+#pgRoot .pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:12.5px;color:var(--muted)}
+#pgRoot .clip{max-width:260px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
+#pgRoot .hero{background:linear-gradient(135deg,#0f766e,#0e7490);color:#fff;border-radius:18px;padding:20px 22px;margin-bottom:16px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:relative;overflow:hidden}
+#pgRoot .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+#pgRoot .hero h3{font-size:20px;font-weight:800}
+#pgRoot .hero p{opacity:.9;margin-top:2px}
+#pgRoot .hero .big{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;position:relative;z-index:1;text-align:right;line-height:1.1}
+#pgRoot .gps{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#pgRoot .gps .pulse{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;flex:none;background:#f1f5f9;color:#64748b;position:relative}
+#pgRoot .gps .pulse .ico{width:26px;height:26px}
+#pgRoot .gps.ok .pulse{background:var(--ok-l);color:var(--ok)}
+#pgRoot .gps.bad .pulse{background:var(--bad-l);color:var(--bad)}
+#pgRoot .gps.warn .pulse{background:var(--warn-l);color:var(--warn)}
+#pgRoot .gps.ok .pulse::after,#pgRoot .gps.wait .pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid currentColor;opacity:.35;animation:pgping 1.8s infinite}
+#pgRoot .gps .txt{flex:1;min-width:200px}
+#pgRoot .gps .txt b{font-size:15px;display:block}
+#pgRoot .slots{display:grid;gap:12px}
+#pgRoot .slot{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+#pgRoot .slot::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,#cbd5e1)}
+#pgRoot .slot .jk{width:46px;height:46px;border-radius:12px;background:var(--pri-xl);color:var(--pri-d);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none;line-height:1}
+#pgRoot .slot .jk small{display:block;font-size:9px;font-weight:700;opacity:.75;text-align:center}
+#pgRoot .slot .inf{flex:1;min-width:170px}
+#pgRoot .slot .inf b{font-size:15px;display:block}
+#pgRoot .slot .inf span{display:block}
+#pgRoot .slot .st{display:flex;flex-direction:column;gap:6px;align-items:flex-end;min-width:150px;margin-left:auto}
+#pgRoot .slot .hint{font-size:12px;color:var(--muted);text-align:right;max-width:240px}
+#pgRoot .daygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+#pgRoot .daycol{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px}
+#pgRoot .daycol h4{font-size:13px;font-weight:800;margin-bottom:8px;color:var(--pri-d)}
+#pgRoot .daycol .it{padding:8px 10px;border-radius:10px;background:#f8fafc;margin-bottom:6px;font-size:13px}
+#pgRoot .daycol .it b{display:block}
+#pgRoot .daycol .it.pk{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#pgRoot .daycol .it.pk>div{min-width:0}
+#pgRoot .daycol .it.pk span{display:block}
+#pgRoot .daycol .it.pk .btn{flex:none;padding:5px 8px}
+#pgRoot .mb{position:absolute;inset:0;background:rgba(2,6,23,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;animation:pgfade .15s}
+#pgRoot .md{background:#fff;border-radius:18px;width:100%;max-width:560px;max-height:calc(100% - 8px);display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(2,6,23,.35);animation:pgpop .18s}
+#pgRoot .md.lg{max-width:820px}
+#pgRoot .md-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+#pgRoot .md-h h4{font-size:16px;font-weight:800}
+#pgRoot .md-h button{border:0;background:#f1f5f9;border-radius:8px;width:32px;height:32px;cursor:pointer;display:grid;place-items:center}
+#pgRoot .md-b{padding:18px 20px;overflow:auto;flex:1}
+#pgRoot .md-f{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+#pgRoot .toasts{position:absolute;right:16px;top:16px;z-index:300;display:grid;gap:8px;width:min(380px,calc(100% - 32px));pointer-events:none}
+#pgRoot .toast{pointer-events:auto;background:#0f172a;color:#fff;padding:12px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,.3);font-size:13.5px;display:flex;gap:10px;align-items:flex-start;animation:pgslide .2s;border-left:4px solid #2dd4bf}
+#pgRoot .toast.err{border-left-color:#f87171}
+#pgRoot .toast.warn{border-left-color:#fbbf24}
+#pgRoot .busy{position:absolute;inset:0;background:rgba(255,255,255,.55);z-index:400;display:none;align-items:center;justify-content:center;backdrop-filter:blur(1px)}
+#pgRoot .spin{width:42px;height:42px;border-radius:50%;border:4px solid #99f6e4;border-top-color:var(--pri);animation:pgspin .8s linear infinite}
+#pgRoot .sk{background:linear-gradient(90deg,#e2e8f0,#f1f5f9,#e2e8f0);background-size:200% 100%;animation:pgsk 1.2s infinite;border-radius:12px;height:90px;margin-bottom:12px}
+@keyframes pgspin{to{transform:rotate(360deg)}}
+@keyframes pgping{0%{transform:scale(.9);opacity:.5}100%{transform:scale(1.35);opacity:0}}
+@keyframes pgfade{from{opacity:0}to{opacity:1}}
+@keyframes pgpop{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+@keyframes pgslide{from{transform:translateX(20px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pgsk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){#pgRoot *,#pgRoot *::before,#pgRoot *::after{animation:none!important;transition:none!important}}
+@media (max-width:960px){
+#pgRoot .login-art{display:none}
+#pgRoot .side{position:absolute;left:0;top:0;bottom:0;transform:translateX(-100%);box-shadow:8px 0 30px rgba(2,6,23,.3)}
+#pgRoot .shell.open .side{transform:none}
+#pgRoot .shell.open .scrim{display:block}
+#pgRoot .burger{display:grid}
+#pgRoot .content{padding:14px}
+#pgRoot .grid2{grid-template-columns:1fr}
+#pgRoot .top{padding:0 12px}
+}
+@media (max-width:640px){
+#pgRoot .fg{grid-template-columns:1fr}
+#pgRoot .filters>div{max-width:none;flex:1 1 100%}
+#pgRoot .clock{display:none}
+#pgRoot .pv{display:none}
+#pgRoot .mb{align-items:flex-end;padding:0}
+#pgRoot .md{border-radius:18px 18px 0 0;max-height:94%}
+#pgRoot .hero .big{text-align:left;font-size:26px}
+#pgRoot .slot .st{align-items:stretch;width:100%;margin-left:0}
+#pgRoot .slot .hint{text-align:left;max-width:none}
+#pgRoot .ph h3{font-size:19px}
+#pgRoot .tbl.stack table,#pgRoot .tbl.stack tbody,#pgRoot .tbl.stack tr,#pgRoot .tbl.stack td{display:block;width:100%}
+#pgRoot .tbl.stack thead{display:none}
+#pgRoot .tbl.stack tr{padding:10px 12px;border-bottom:8px solid #f1f5f9}
+#pgRoot .tbl.stack td{border:0;padding:3px 0;display:flex;gap:10px;justify-content:space-between;text-align:right}
+#pgRoot .tbl.stack td::before{content:attr(data-l);font-weight:700;color:var(--muted);font-size:12px;text-align:left;flex:none;padding-top:1px}
+#pgRoot .tbl.stack td.nw{white-space:normal}
+#pgRoot .tbl.stack .acts{justify-content:flex-end}
+#pgRoot .tbl.stack td .clip{max-width:none}
+#pgRoot .kv{grid-template-columns:100px 1fr}
+}
+</style>
+<div id="pgRoot"><div class="login hidden" id="pgLogin"></div><div class="shell hidden" id="pgShell"></div><div class="toasts" id="pgToasts"></div><div id="pgModals"></div><div class="busy" id="pgBusy"><div class="spin"></div></div></div>
+<script>
+/* ===== APLIKASI FRONTEND ===== */
+const PreviewBackend = null;
+(function () {
+'use strict';
+/* ============================ UTILITAS DASAR ============================ */
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const pad = (n) => (n < 10 ? '0' + n : '' + n);
+const BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const HARI0 = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+const HARI7 = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+const JENIS_IZIN = ['Sakit', 'Izin', 'Dinas Luar', 'Cuti'];
 
-    <div id="warning-modal">
-        <div class="modal-content">
-            <h2>⚠️ Peringatan Terdeteksi!</h2>
-            <p>Anda terdeteksi meninggalkan halaman/pindah tab ujian. Tindakan ini dicatat oleh sistem!</p>
-            <button class="btn" style="background:white; color:#dc2626;" onclick="closeWarning()">Lanjutkan Ujian</button>
-        </div>
-    </div>
+function fmtTgl(s) { return (!s || s.length < 10) ? (s || '-') : (+s.slice(8, 10)) + ' ' + BLN[+s.slice(5, 7) - 1] + ' ' + s.slice(0, 4); }
+function hariOf(s) { return HARI0[new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10))).getUTCDay()]; }
+function fmtTglHari(s) { return hariOf(s) + ', ' + fmtTgl(s); }
+function addDaysStr(s, n) { const d = new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10) + n)); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+function toMin(t) { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? (+m[1]) * 60 + (+m[2]) : NaN; }
+function fmtMin(n) { n = Math.max(0, Math.min(1439, n)); return pad(Math.floor(n / 60)) + ':' + pad(n % 60); }
+function hav(lat1, lng1, lat2, lng2) {
+  const R = 6371000, r = Math.PI / 180, dLa = (lat2 - lat1) * r, dLo = (lng2 - lng1) * r;
+  const a = Math.sin(dLa / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(dLo / 2) ** 2;
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+function slug(s) { return String(s).replace(/[^A-Za-z0-9_-]+/g, '_').replace(/^_+|_+$/g, ''); }
 
-    <div class="container">
-        <div class="header">
-            <h1>ENGLISH FORMATIVE ASSESSMENT</h1>
-            <p>Class XI SMK | Analytical Exposition, Degrees of Comparison, Agreement & Disagreement</p>
-        </div>
+const S = { token: null, user: null, settings: null, offset: 0, page: null, cache: {}, refs: null, sekolah: '', logo: '' };
+function syncClock(w) { if (w && w.ts) S.offset = w.ts - Date.now(); }
+function nowJ() {
+  const d = new Date(Date.now() + S.offset + 7 * 3600000);
+  const h = d.getUTCHours(), m = d.getUTCMinutes();
+  return { date: d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()), time: pad(h) + ':' + pad(m), sec: pad(d.getUTCSeconds()), min: h * 60 + m, dow: d.getUTCDay() };
+}
+const Mem = {};
+const Store = {
+  get(k) { if (IS_PREVIEW) return Mem[k] || null; try { return localStorage.getItem(k); } catch (e) { return Mem[k] || null; } },
+  set(k, v) { if (IS_PREVIEW) { Mem[k] = v; return; } try { localStorage.setItem(k, v); } catch (e) { Mem[k] = v; } },
+  del(k) { delete Mem[k]; if (IS_PREVIEW) return; try { localStorage.removeItem(k); } catch (e) { /* abaikan */ } }
+};
 
-        <!-- FORM IDENTITAS SISWA -->
-        <div id="identity-section">
-            <div class="form-group">
-                <label for="student-name">Nama Lengkap Siswa:</label>
-                <input type="text" id="student-name" placeholder="Masukkan Nama Lengkap Anda" required autocomplete="off">
-            </div>
-            <div class="form-group">
-                <label for="student-class">Kelas / Jurusan:</label>
-                <input type="text" id="student-class" placeholder="Contoh: XI TKJ 1 / XI AKL 2" required autocomplete="off">
-            </div>
-            <button class="btn" onclick="startQuiz()">Mulai Ujian Sekarang</button>
+/* ============================ IKON ============================ */
+const ICONS = {
+  home: 'M3 11.5 12 4l9 7.5M5 10v10h5v-6h4v6h5V10',
+  users: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 5.2a3.5 3.5 0 0 1 0 6.6',
+  layers: 'M12 3 3 8l9 5 9-5-9-5zM3 12.5l9 5 9-5',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  sliders: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6',
+  check: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l2.7 2.7L16 9.5',
+  mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+  book: 'M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM5 17a3 3 0 0 1 3-3h10',
+  download: 'M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14',
+  upload: 'M12 16V5M7.5 9 12 4.5 16.5 9M5 20h14',
+  lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0',
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  logout: 'M10 4H5v16h5M14 8l4 4-4 4M18 12H9',
+  pin: 'M12 21s6.5-5.7 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.3 6.5 11 6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  plus: 'M12 5v14M5 12h14',
+  x: 'M6 6l12 12M18 6 6 18',
+  edit: 'M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4',
+  trash: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',
+  eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  refresh: 'M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5',
+  target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3',
+  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
+  file: 'M7 3h7l4 4v14H7zM14 3v4h4M9.5 12h5M9.5 16h5',
+  swap: 'M5 8h13M14.5 4.5 18 8l-3.5 3.5M19 16H6M9.5 12.5 6 16l3.5 3.5'
+};
+function ico(n, cls) { return '<svg class="ico' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (ICONS[n] || '') + '"/></svg>'; }
 
-            <!-- REKAP NILAI GURU -->
-            <div class="teacher-panel">
-                <button class="btn btn-secondary" onclick="accessTeacherPanel()">🔑 Rekap Nilai Guru (Panel Guru)</button>
-                <div id="recap-table-container" style="display:none; margin-top:20px;">
-                    <h3>📊 Data Rekap Nilai Seluruh Siswa</h3>
-                    <button class="btn btn-success" onclick="exportToCSV()" style="margin-bottom: 15px;">📥 Download Excel / CSV Rekap</button>
-                    <button class="btn btn-secondary" onclick="clearRecapData()" style="margin-bottom: 15px; background-color:#b91c1c;">🗑️ Hapus Semua Rekap</button>
-                    <div style="overflow-x:auto;">
-                        <table id="recap-table">
-                            <thead>
-                                <tr>
-                                    <th>No</th>
-                                    <th>Waktu</th>
-                                    <th>Nama Siswa</th>
-                                    <th>Kelas</th>
-                                    <th>Nilai</th>
-                                    <th>Benar</th>
-                                    <th>Pindah Tab</th>
-                                </tr>
-                            </thead>
-                            <tbody id="recap-tbody"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
+/* ============================ API ============================ */
+async function api(action, data) {
+  const payload = { action: action, token: S.token, data: data || {} };
+  let res;
+  if (IS_PREVIEW) {
+    await sleep(80);
+    res = PreviewBackend.handle(payload);
+  } else {
+    if (!GAS_URL || /URL_DEPLOY/.test(GAS_URL)) throw new Error('GAS_URL belum diisi. Isi dengan URL Web App hasil deploy Google Apps Script.');
+    let r;
+    try {
+      r = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), redirect: 'follow' });
+    } catch (e) { throw new Error('Tidak dapat terhubung ke server. Periksa koneksi internet Anda.'); }
+    const txt = await r.text();
+    try { res = JSON.parse(txt); } catch (e) { throw new Error('Respons server tidak valid. Pastikan deployment Web App diatur "Siapa yang memiliki akses: Anyone" dan URL-nya benar.'); }
+  }
+  if (res && res.ok) return res.data;
+  const err = new Error((res && res.error) || 'Terjadi kesalahan.');
+  err.code = res && res.code;
+  if (err.code === 'AUTH' && S.token && !S.booting) forceLogout(err.message);
+  throw err;
+}
+let busyN = 0;
+function busy(d) { busyN = Math.max(0, busyN + d); const el = $('#pgBusy'); if (el) el.style.display = busyN > 0 ? 'flex' : 'none'; }
+async function call(action, data) { busy(1); try { return await api(action, data); } finally { busy(-1); } }
+const callQ = api;
 
-        <!-- HALAMAN SOAL UJIAN -->
-        <div id="quiz-section">
-            <div style="background: #f1f5f9; padding: 12px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
-                <div><strong>Peserta:</strong> <span id="display-student-info"></span></div>
-                <div><strong>Pelanggaran Tab:</strong> <span id="tab-switch-count" style="color:#dc2626; font-weight:bold;">0</span> kali</div>
-            </div>
+/* ============================ TOAST & MODAL ============================ */
+function toast(msg, type) {
+  const t = document.createElement('div');
+  t.className = 'toast' + (type === 'err' ? ' err' : type === 'warn' ? ' warn' : '');
+  t.innerHTML = '<div style="flex:1">' + esc(msg) + '</div>';
+  $('#pgToasts').appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; setTimeout(() => t.remove(), 320); }, type === 'err' ? 6000 : 3800);
+}
+function openModal(o) {
+  const mb = document.createElement('div');
+  mb.className = 'mb';
+  mb.innerHTML = '<div class="md ' + (o.size || '') + '" role="dialog" aria-modal="true"><div class="md-h"><h4>' + esc(o.title) + '</h4>' +
+    (o.closable === false ? '' : '<button type="button" data-act="mclose" aria-label="Tutup">' + ico('x', 'sm') + '</button>') +
+    '</div><div class="md-b">' + (o.body || '') + '</div>' + (o.footer ? '<div class="md-f">' + o.footer + '</div>' : '') + '</div>';
+  $('#pgModals').appendChild(mb);
+  const m = { el: mb, closable: o.closable !== false, close() { if (mb.parentNode) mb.remove(); if (o.onClose) o.onClose(); } };
+  mb._m = m;
+  if (o.backdrop && m.closable) mb.addEventListener('mousedown', (e) => { if (e.target === mb) m.close(); });
+  return m;
+}
+function topModal() { const l = $$('#pgModals .mb'); return l.length ? l[l.length - 1] : null; }
+function infoModal(title, html, size) {
+  return openModal({ title: title, body: html, size: size, backdrop: true, footer: '<button type="button" class="btn" data-act="mclose">Tutup</button>' });
+}
+function confirmBox(msg, o) {
+  o = o || {};
+  return new Promise((res) => {
+    const m = openModal({ title: o.title || 'Konfirmasi', body: '<p>' + msg + '</p>', backdrop: true, onClose: () => res(false),
+      footer: '<button type="button" class="btn ghost" data-act="mclose">Batal</button><button type="button" class="btn ' + (o.danger ? 'danger' : '') + '" data-act="myes">' + esc(o.ok || 'Ya, lanjutkan') + '</button>' });
+    m.el._yes = () => { res(true); m.close(); };
+  });
+}
+function fieldHtml(f, v) {
+  const id = 'f_' + f.n, val = v == null ? '' : v;
+  let inp;
+  if (f.t === 'select') {
+    inp = '<select class="inp" name="' + f.n + '" id="' + id + '"' + (f.ro ? ' disabled' : '') + '>' + (f.opts || []).map((o) => '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(val) ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>';
+  } else if (f.t === 'textarea') {
+    inp = '<textarea class="inp" name="' + f.n + '" id="' + id + '" rows="' + (f.rows || 3) + '" placeholder="' + esc(f.ph || '') + '"' + (f.max ? ' maxlength="' + f.max + '"' : '') + '>' + esc(val) + '</textarea>';
+  } else {
+    inp = '<input class="inp" type="' + (f.t || 'text') + '" name="' + f.n + '" id="' + id + '" value="' + esc(val) + '" placeholder="' + esc(f.ph || '') + '"' +
+      (f.ro ? ' readonly' : '') + (f.min != null ? ' min="' + f.min + '"' : '') + (f.max != null ? ' max="' + f.max + '"' : '') + (f.step ? ' step="' + f.step + '"' : '') +
+      (f.t === 'number' ? ' inputmode="decimal"' : '') + ' autocomplete="off">';
+  }
+  return '<div class="' + (f.full ? 'full' : '') + '"><label class="l" for="' + id + '">' + esc(f.l) + (f.req ? ' <span style="color:#dc2626">*</span>' : '') + '</label>' + inp + (f.help ? '<div class="help">' + esc(f.help) + '</div>' : '') + '</div>';
+}
+function formModal(o) {
+  const vals = o.values || {};
+  const body = '<form id="pgForm" novalidate>' + (o.intro ? '<p class="muted" style="margin-bottom:12px">' + o.intro + '</p>' : '') + '<div id="frmErr"></div><div class="fg">' +
+    o.fields.map((f) => fieldHtml(f, vals[f.n] !== undefined ? vals[f.n] : f.v)).join('') + '</div><button type="submit" hidden></button></form>';
+  const m = openModal({ title: o.title, body: body, size: o.size, closable: o.closable,
+    footer: (o.closable === false ? '' : '<button type="button" class="btn ghost" data-act="mclose">Batal</button>') + '<button type="button" class="btn" data-act="msubmit">' + esc(o.submitText || 'Simpan') + '</button>' });
+  m.form = $('form', m.el);
+  m.err = (t) => { $('#frmErr', m.el).innerHTML = t ? '<div class="ferr">' + esc(t) + '</div>' : ''; };
+  m.submit = async () => {
+    const v = {};
+    for (const f of o.fields) {
+      const el = m.form.elements[f.n];
+      v[f.n] = el ? el.value : '';
+      if (f.req && !String(v[f.n]).trim()) { m.err(f.l + ' wajib diisi.'); if (el) el.focus(); return; }
+    }
+    m.err('');
+    const btn = $('[data-act="msubmit"]', m.el);
+    btn.disabled = true;
+    busy(1);
+    try { await o.onSubmit(v, m); m.close(); } catch (e) { m.err(e.message || 'Gagal menyimpan.'); } finally { busy(-1); btn.disabled = false; }
+  };
+  m.form.addEventListener('submit', (e) => { e.preventDefault(); m.submit(); });
+  setTimeout(() => { const f1 = m.form.querySelector('input:not([readonly]),select:not([disabled]),textarea'); if (f1 && !/Mobi|Android/i.test(navigator.userAgent)) f1.focus(); }, 60);
+  return m;
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const t = topModal();
+  if (t && t._m && t._m.closable) t._m.close();
+});
 
-            <form id="quiz-form">
-                <div id="questions-container"></div>
-                <button type="button" class="btn btn-success" onclick="submitQuiz()">Selesaikan & Kumpulkan Ujian</button>
-            </form>
-        </div>
+/* ============================ TABEL DATA ============================ */
+const TB = {};
+function chip(txt, cls) { return '<span class="chip ' + (cls || '') + '">' + esc(txt) + '</span>'; }
+function stChip(s) {
+  const m = { Hadir: 'hadir', Terlambat: 'terlambat', Izin: 'izin', 'Tidak Hadir': 'tidak', Belum: 'belum', Aktif: 'hadir', Nonaktif: 'belum', Menunggu: 'terlambat', Disetujui: 'hadir', Ditolak: 'tidak', Sudah: 'hadir', Ditunjuk: 'terlambat', 'Belum presensi': 'terlambat', 'Tidak presensi': 'tidak' };
+  return chip(s, m[s] || '');
+}
+function jrChip(v) { return v === 'Sudah' ? chip('Sudah', 'hadir') : v === 'Belum' ? chip('Belum', 'terlambat') : '<span class="muted">-</span>'; }
+function tbl(id, cols, rows, o) {
+  o = o || {};
+  TB[id] = { cols: cols, rows: rows, q: '', page: 1, size: o.size || 15, empty: o.empty || 'Belum ada data.' };
+  return '<div class="tbl stack" id="tb-' + id + '">' +
+    (o.search === false ? '' : '<div class="tbl-tools"><input class="inp sm" type="search" placeholder="Cari di tabel\u2026" data-tsearch="' + id + '" aria-label="Cari"><span class="muted sm" data-tcount></span>' + (o.tools || '') + '</div>') +
+    '<div class="tbl-wrap"><table><thead><tr>' + cols.map((c) => '<th class="' + (c.c || '') + '">' + esc(c.h) + '</th>').join('') + '</tr></thead><tbody data-tbody></tbody></table></div><div class="pager" data-pager></div></div>';
+}
+function tblDraw(id) {
+  const t = TB[id], el = document.getElementById('tb-' + id);
+  if (!t || !el) return;
+  const q = t.q.trim().toLowerCase();
+  const rows = q ? t.rows.filter((r) => t.cols.map((c) => (c.s ? c.s(r) : (c.k ? r[c.k] : ''))).join(' ').toLowerCase().indexOf(q) >= 0) : t.rows;
+  const pages = Math.max(1, Math.ceil(rows.length / t.size));
+  if (t.page > pages) t.page = pages;
+  const slice = rows.slice((t.page - 1) * t.size, t.page * t.size);
+  $('[data-tbody]', el).innerHTML = slice.length ? slice.map((r) => '<tr>' + t.cols.map((c) => '<td class="' + (c.c || '') + '" data-l="' + esc(c.h) + '">' + (c.f ? c.f(r) : esc(r[c.k])) + '</td>').join('') + '</tr>').join('')
+    : '<tr><td colspan="' + t.cols.length + '" class="empty">' + esc(q ? 'Tidak ada hasil untuk pencarian ini.' : t.empty) + '</td></tr>';
+  const cnt = $('[data-tcount]', el);
+  if (cnt) cnt.textContent = rows.length + ' data';
+  $('[data-pager]', el).innerHTML = rows.length > t.size ? '<button class="btn ghost sm" data-act="tpage" data-id="' + id + '" data-d="-1"' + (t.page <= 1 ? ' disabled' : '') + '>\u2039 Sebelumnya</button><span>Hal. ' + t.page + ' / ' + pages + '</span><button class="btn ghost sm" data-act="tpage" data-id="' + id + '" data-d="1"' + (t.page >= pages ? ' disabled' : '') + '>Berikutnya \u203a</button>' : '';
+}
+function tblSet(id, rows) { if (TB[id]) { TB[id].rows = rows; TB[id].page = 1; tblDraw(id); } }
+document.addEventListener('input', (e) => {
+  const id = e.target && e.target.getAttribute && e.target.getAttribute('data-tsearch');
+  if (id && TB[id]) { TB[id].q = e.target.value; TB[id].page = 1; tblDraw(id); }
+});
+function opts(list, v, l, first) { return (first ? [['', first]] : []).concat(list.map((x) => [typeof v === 'function' ? v(x) : x[v], typeof l === 'function' ? l(x) : x[l]])); }
+function optHtml(list, sel) { return list.map((o) => '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(sel) ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join(''); }
+function pageHead(title, sub, actions) { return '<div class="ph"><div><h3>' + esc(title) + '</h3>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' + (actions ? '<div class="acts">' + actions + '</div>' : '') + '</div>'; }
 
-        <!-- HALAMAN HASIL SISWA -->
-        <div id="result-section">
-            <h2>Ujian Selesai!</h2>
-            <p>Terima kasih telah menyelesaikan ujian dengan jujur.</p>
+/* ============================ UNDUH (Excel / PDF / CSV) ============================ */
+const LIBS = {
+  xlsx: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+  jspdf: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+  atable: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'
+};
+const loadedLibs = {};
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    if (loadedLibs[src]) return res();
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = () => { loadedLibs[src] = true; res(); };
+    s.onerror = () => rej(new Error('Gagal memuat pustaka dari internet'));
+    document.head.appendChild(s);
+  });
+}
+function downloadBlob(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function csvCell(v) {
+  let s = String(v == null ? '' : v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return /[",;\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function downloadCsv(head, body, file) {
+  const txt = '\ufeff' + [head].concat(body).map((r) => r.map(csvCell).join(';')).join('\r\n');
+  downloadBlob(new Blob([txt], { type: 'text/csv;charset=utf-8' }), file + '.csv');
+}
+async function exportData(fmt, spec) {
+  const head = spec.cols.map((c) => c.h);
+  const body = spec.rows.map((r) => spec.cols.map((c) => { const v = c.f ? c.f(r) : r[c.k]; return v == null ? '' : v; }));
+  const file = slug(spec.file || 'laporan');
+  if (!spec.rows.length) { toast('Tidak ada data untuk diunduh pada filter ini.', 'warn'); return; }
+  busy(1);
+  try {
+    if (fmt === 'pdf') {
+      await loadScript(LIBS.jspdf); await loadScript(LIBS.atable);
+      const doc = new window.jspdf.jsPDF({ orientation: head.length > 6 ? 'landscape' : 'portrait', unit: 'pt', format: 'a4' });
+      const W = doc.internal.pageSize.getWidth();
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.text(spec.title, 40, 40);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+      let y = 56;
+      (spec.sub || []).forEach((s) => { doc.text(String(s), 40, y); y += 12; });
+      doc.autoTable({ head: [head], body: body.map((r) => r.map((x) => String(x))), startY: y + 6, theme: 'grid', styles: { fontSize: 8, cellPadding: 3, overflow: 'linebreak' }, headStyles: { fillColor: [15, 118, 110], textColor: 255 }, alternateRowStyles: { fillColor: [244, 250, 249] }, margin: { left: 40, right: 40 } });
+      const n = doc.internal.getNumberOfPages();
+      for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFontSize(8); doc.text('Halaman ' + i + ' dari ' + n, W - 40, doc.internal.pageSize.getHeight() - 20, { align: 'right' }); }
+      doc.save(file + '.pdf');
+    } else {
+      try {
+        await loadScript(LIBS.xlsx);
+        const aoa = [[spec.title]].concat((spec.sub || []).map((s) => [s])).concat([[]]).concat([head]).concat(body.map((r) => r.map((x, i) => (spec.cols[i].num && x !== '' && isFinite(x) ? Number(x) : String(x)))));
+        const ws = window.XLSX.utils.aoa_to_sheet(aoa);
+        ws['!cols'] = head.map((h, i) => ({ wch: Math.min(50, Math.max(h.length, ...body.slice(0, 300).map((r) => String(r[i]).length)) + 2) }));
+        const wb = window.XLSX.utils.book_new();
+        window.XLSX.utils.book_append_sheet(wb, ws, 'Laporan');
+        window.XLSX.writeFile(wb, file + '.xlsx');
+      } catch (e) {
+        downloadCsv(head, body, file);
+        toast('Pustaka Excel tidak bisa dimuat, file diunduh dalam format CSV (bisa dibuka di Excel).', 'warn');
+        return;
+      }
+    }
+    toast(IS_PREVIEW ? 'Pratinjau: file "' + file + '" berhasil dibuat (' + spec.rows.length + ' baris). Unduhan berjalan normal setelah dipasang di Blogger.' : 'File berhasil diunduh (' + spec.rows.length + ' baris).');
+  } catch (e) {
+    toast('Gagal membuat file: ' + e.message, 'err');
+  } finally { busy(-1); }
+}
 
-            <div class="score-box">
-                <div>Nilai Akhir Anda</div>
-                <div class="score-number" id="final-score">0</div>
-                <p>Jawaban Benar: <span id="correct-answers">0</span> dari 50 Soal</p>
-            </div>
+/* ============================ UPLOAD (Excel / CSV) ============================ */
+function parseCsv(text) {
+  text = text.replace(/^\ufeff/, '');
+  const first = text.split(/\r?\n/)[0] || '';
+  const delim = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : ',';
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === delim) { row.push(cur); cur = ''; }
+    else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+    else if (c !== '\r') cur += c;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+const ALIAS = {
+  guru: { nip: ['nip', 'nuptk', 'nik'], nama: ['nama', 'namaguru', 'namalengkap'], username: ['username', 'user', 'akun'], no_hp: ['nohp', 'hp', 'telepon', 'telp', 'wa', 'nowa', 'nomorhp'] },
+  jadwal: { guru: ['guru', 'usernameguru', 'username', 'nipguru', 'nip', 'namaguru'], hari: ['hari'], jam_ke: ['jamke', 'jam', 'ke'], jam_mulai: ['jammulai', 'mulai', 'start', 'dari'], jam_selesai: ['jamselesai', 'selesai', 'akhir', 'end', 'sampai'], kelas: ['kelas', 'namakelas'], mapel: ['mapel', 'matapelajaran', 'namamapel', 'pelajaran', 'matpel'], berlaku_mulai: ['berlakumulai', 'mulaiberlaku', 'tanggalmulai'] }
+};
+async function readTableFile(file, kind) {
+  const nm = file.name.toLowerCase();
+  let aoa;
+  if (/\.(csv|txt)$/.test(nm)) aoa = parseCsv(await file.text());
+  else {
+    await loadScript(LIBS.xlsx);
+    const wb = window.XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    aoa = window.XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' });
+  }
+  aoa = aoa.filter((r) => r.some((c) => String(c).trim() !== ''));
+  if (aoa.length < 2) throw new Error('File kosong atau hanya berisi judul kolom.');
+  const map = ALIAS[kind], idx = {};
+  aoa[0].forEach((h, i) => {
+    const key = String(h).toLowerCase().replace(/[^a-z0-9]/g, '');
+    Object.keys(map).forEach((k) => { if (idx[k] === undefined && map[k].indexOf(key) >= 0) idx[k] = i; });
+  });
+  const need = kind === 'guru' ? ['nama'] : ['guru', 'hari', 'jam_mulai', 'jam_selesai', 'kelas', 'mapel'];
+  const miss = need.filter((k) => idx[k] === undefined);
+  if (miss.length) throw new Error('Kolom wajib tidak ditemukan: ' + miss.join(', ') + '. Gunakan template yang disediakan.');
+  if (kind === 'guru' && idx.nip === undefined && idx.username === undefined) throw new Error('File harus memiliki kolom NIP atau Username.');
+  const rows = aoa.slice(1).map((r) => { const o = {}; Object.keys(idx).forEach((k) => { o[k] = String(r[idx[k]] == null ? '' : r[idx[k]]).trim(); }); return o; });
+  return rows;
+}
+async function downloadTemplate(kind) {
+  const head = kind === 'guru' ? ['NIP', 'Nama', 'Username', 'No HP'] : ['Guru (Username/NIP)', 'Hari', 'Jam Ke', 'Jam Mulai', 'Jam Selesai', 'Kelas', 'Mata Pelajaran'];
+  const ex = kind === 'guru' ? [['198501012010011001', 'Budi Santoso, S.Pd.', 'budi.santoso', '081234567890'], ['198703152011012002', 'Siti Rahmawati, S.Pd.', '', '']]
+    : [['budi.santoso', 'Senin', '1', '07:00', '07:45', 'VII A', 'Matematika'], ['budi.santoso', 'Senin', '2', '07:45', '08:30', 'VII B', 'Matematika']];
+  const name = kind === 'guru' ? 'Template_Data_Guru' : 'Template_Jadwal_Guru';
+  try {
+    await loadScript(LIBS.xlsx);
+    const ws = window.XLSX.utils.aoa_to_sheet([head].concat(ex));
+    ws['!cols'] = head.map((h) => ({ wch: Math.max(14, h.length + 4) }));
+    const wb = window.XLSX.utils.book_new();
+    window.XLSX.utils.book_append_sheet(wb, ws, 'Template');
+    window.XLSX.writeFile(wb, name + '.xlsx');
+  } catch (e) { downloadCsv(head, ex, name); }
+  toast(IS_PREVIEW ? 'Pratinjau: template dibuat. Unduhan berjalan normal setelah dipasang di Blogger.' : 'Template diunduh. Isi sesuai contoh lalu upload kembali.');
+}
+function uploadModal(o) {
+  let rows = null;
+  const m = openModal({ title: o.title, size: 'lg',
+    body: '<div class="alert"><div>' + o.help + '</div></div>' + (o.extra || '') + '<label class="l">Pilih file (.xlsx, .xls, atau .csv)</label><input class="inp" type="file" id="upFile" accept=".xlsx,.xls,.csv,.txt"><div id="upPrev" style="margin-top:14px"></div>',
+    footer: '<button type="button" class="btn ghost" data-act="mclose">Batal</button><button type="button" class="btn" id="upGo" disabled>' + ico('upload', 'sm') + ' Proses Upload</button>' });
+  $('#upFile', m.el).addEventListener('change', async (e) => {
+    const f = e.target.files[0];
+    $('#upGo', m.el).disabled = true; rows = null;
+    if (!f) { $('#upPrev', m.el).innerHTML = ''; return; }
+    busy(1);
+    try {
+      rows = await readTableFile(f, o.kind);
+      $('#upPrev', m.el).innerHTML = '<p class="b" style="margin-bottom:6px">' + rows.length + ' baris terbaca. Pratinjau 5 baris pertama:</p><div class="tbl-wrap"><table><thead><tr>' + o.cols.map((c) => '<th>' + esc(c[1]) + '</th>').join('') + '</tr></thead><tbody>' +
+        rows.slice(0, 5).map((r) => '<tr>' + o.cols.map((c) => '<td>' + esc(r[c[0]]) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+      $('#upGo', m.el).disabled = false;
+    } catch (err) {
+      $('#upPrev', m.el).innerHTML = '<div class="ferr">' + esc(err.message) + '</div>';
+    } finally { busy(-1); }
+  });
+  $('#upGo', m.el).addEventListener('click', async () => {
+    if (!rows) return;
+    busy(1);
+    try {
+      const extra = {};
+      $$('[data-upopt]', m.el).forEach((el) => { extra[el.getAttribute('data-upopt')] = el.type === 'radio' ? (el.checked ? el.value : extra[el.getAttribute('data-upopt')]) : el.value; });
+      const res = await o.send(rows, extra);
+      m.close();
+      showUploadResult(o.resultTitle, res, o.resultLines);
+      if (o.done) o.done();
+    } catch (err) { $('#upPrev', m.el).innerHTML = '<div class="ferr">' + esc(err.message) + '</div>'; } finally { busy(-1); }
+  });
+  return m;
+}
+function showUploadResult(title, r, lines) {
+  const err = r.errors && r.errors.length ? '<h4 style="margin:14px 0 6px;font-size:14px">Baris yang dilewati (' + r.errors.length + ')</h4><div class="tbl-wrap" style="max-height:220px"><table><thead><tr><th>Baris</th><th>Alasan</th></tr></thead><tbody>' + r.errors.slice(0, 100).map((e) => '<tr><td class="nw">' + e.baris + '</td><td>' + esc(e.pesan) + '</td></tr>').join('') + '</tbody></table></div>' : '';
+  infoModal(title, '<div class="stats">' + lines(r).map((l) => '<div class="stat" style="--c:' + l[2] + '"><small>' + esc(l[0]) + '</small><b>' + esc(l[1]) + '</b></div>').join('') + '</div>' + (r.password_awal ? '<div class="alert warn"><div>Guru baru memakai password awal <b>' + esc(r.password_awal) + '</b> dan wajib menggantinya saat login pertama.</div></div>' : '') + err, 'lg');
+}
 
-            <button class="btn btn-success" onclick="downloadIndividualResult()">📥 Download Bukti Nilai (CSV)</button>
-            <button class="btn btn-secondary" onclick="location.reload()">🔄 Kembali ke Halaman Depan</button>
-        </div>
-    </div>
+/* ============================ GPS ============================ */
+const GPS = { state: 'idle', pos: null, watch: null, err: '', sim: 'off', redraw: null };
+function gpsRedraw() { if (GPS.redraw) GPS.redraw(); }
+function gpsSimPos() {
+  const s = S.settings || { lat: 0, lng: 0 };
+  if (GPS.sim === 'in') return { lat: s.lat + 0.00012, lng: s.lng - 0.00009, acc: 11, ts: Date.now() };
+  if (GPS.sim === 'out') return { lat: s.lat + 0.0075, lng: s.lng + 0.004, acc: 14, ts: Date.now() };
+  return null;
+}
+function gpsSimSet(mode) {
+  GPS.sim = mode;
+  GPS.pos = gpsSimPos();
+  GPS.state = mode === 'off' ? 'idle' : 'ok';
+  GPS.err = '';
+  gpsRedraw();
+}
+function gpsGot(p) { GPS.pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, ts: Date.now() }; GPS.state = 'ok'; GPS.err = ''; gpsRedraw(); }
+function gpsFail(e) {
+  if (e && e.code === 1) { GPS.state = 'denied'; GPS.err = 'Izin lokasi ditolak. Aktifkan izin lokasi untuk situs ini di pengaturan peramban/HP, lalu tekan "Aktifkan GPS" lagi.'; }
+  else if (e && e.code === 3) { GPS.state = 'error'; GPS.err = 'Pencarian lokasi terlalu lama. Pastikan GPS/Lokasi HP menyala dan Anda berada di area terbuka, lalu coba lagi.'; }
+  else { GPS.state = 'error'; GPS.err = 'Lokasi tidak tersedia. Nyalakan GPS/Lokasi di pengaturan HP lalu coba lagi.'; }
+  gpsRedraw();
+}
+function gpsStart() {
+  if (IS_PREVIEW) { gpsSimSet(GPS.sim === 'off' ? 'in' : GPS.sim); return Promise.resolve(); }
+  if (!navigator.geolocation) { GPS.state = 'error'; GPS.err = 'Peramban/perangkat ini tidak mendukung GPS.'; gpsRedraw(); return Promise.resolve(); }
+  const prev = GPS.state === 'ok' ? GPS.pos : null;
+  GPS.state = 'asking'; gpsRedraw();
+  return new Promise((resolve) => {
+    /* jika pembaruan lokasi lambat tetapi posisi sebelumnya masih ada, tampilkan lagi posisi itu */
+    const guard = setTimeout(() => { if (GPS.state === 'asking' && prev) { GPS.state = 'ok'; gpsRedraw(); } }, 8000);
+    navigator.geolocation.getCurrentPosition((p) => {
+      clearTimeout(guard);
+      gpsGot(p);
+      if (GPS.watch == null) GPS.watch = navigator.geolocation.watchPosition(gpsGot, (e) => { if (e && e.code === 1) gpsFail(e); }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
+      resolve();
+    }, (e) => { clearTimeout(guard); gpsFail(e); resolve(); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+  });
+}
+function gpsStop() { if (GPS.watch != null && navigator.geolocation) { navigator.geolocation.clearWatch(GPS.watch); } GPS.watch = null; GPS.redraw = null; }
+async function gpsAutoInit() {
+  if (IS_PREVIEW) return;
+  try {
+    if (navigator.permissions && navigator.permissions.query) {
+      const p = await navigator.permissions.query({ name: 'geolocation' });
+      if (p.state === 'granted') gpsStart();
+      else if (p.state === 'denied') gpsFail({ code: 1 });
+    }
+  } catch (e) { /* peramban tidak mendukung query izin */ }
+}
+function gpsFresh() {
+  if (IS_PREVIEW) { const p = gpsSimPos(); return p ? Promise.resolve(p) : Promise.reject(new Error('GPS belum aktif. Tekan "Aktifkan GPS" terlebih dahulu.')); }
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) return reject(new Error('Peramban ini tidak mendukung GPS.'));
+    let done = false;
+    const fin = (fn, v) => { if (!done) { done = true; clearTimeout(guard); fn(v); } };
+    /* posisi dari pemantauan GPS yang berumur kurang dari 20 detik boleh dipakai bila pembacaan baru lambat */
+    const recent = () => (GPS.state === 'ok' && GPS.pos && Date.now() - GPS.pos.ts < 20000 ? GPS.pos : null);
+    const guard = setTimeout(() => { const w = recent(); if (w) fin(resolve, w); }, 6000);
+    navigator.geolocation.getCurrentPosition((p) => { gpsGot(p); fin(resolve, GPS.pos); }, (e) => {
+      const w = e && e.code !== 1 ? recent() : null;
+      if (w) fin(resolve, w); else { gpsFail(e); fin(reject, new Error(GPS.err)); }
+    }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+  });
+}
+function gpsEval() {
+  const s = S.settings;
+  const r = { ready: false, inside: false, accOk: false, ok: false, jarak: null, acc: null, msg: '' };
+  if (GPS.state !== 'ok' || !GPS.pos || !s) { r.msg = GPS.state === 'denied' ? 'GPS diblokir' : 'GPS belum aktif'; return r; }
+  r.ready = true;
+  r.jarak = Math.round(hav(GPS.pos.lat, GPS.pos.lng, s.lat, s.lng));
+  r.acc = Math.round(GPS.pos.acc);
+  r.inside = r.jarak <= s.radius_m;
+  r.accOk = r.acc <= s.max_akurasi_m;
+  r.ok = r.inside && r.accOk;
+  r.msg = !r.accOk ? 'Akurasi GPS rendah' : !r.inside ? 'Di luar area sekolah' : 'Di area sekolah';
+  return r;
+}
 
-    <script>
-        // Mencegah Shortcut Keyboard Anti-Cheat
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'F12' || 
-               (e.ctrlKey && e.shiftKey && e.key === 'I') || 
-               (e.ctrlKey && e.key === 'u') || 
-               (e.ctrlKey && e.key === 'c') ||
-               (e.ctrlKey && e.key === 'p')) {
-                e.preventDefault();
-            }
-        });
-
-        // Deteksi Pindah Tab / Keluar Aplikasi
-        let tabSwitchCount = 0;
-        let isQuizActive = false;
-
-        document.addEventListener('visibilitychange', function() {
-            if (document.hidden && isQuizActive) {
-                tabSwitchCount++;
-                document.getElementById('tab-switch-count').innerText = tabSwitchCount;
-                document.getElementById('warning-modal').style.display = 'flex';
-            }
-        });
-
-        function closeWarning() {
-            document.getElementById('warning-modal').style.display = 'none';
+/* ============================ LOGO SEKOLAH ============================ */
+function logoInner() { return S.logo ? '<img src="' + esc(S.logo) + '" alt="Logo sekolah">' : ico('pin'); }
+function logoBox(style) { return '<div class="logo' + (S.logo ? ' has' : '') + '"' + (style ? ' style="' + style + '"' : '') + '>' + logoInner() + '</div>'; }
+function refreshLogo() {
+  $$('#pgRoot .logo').forEach((el) => { el.classList.toggle('has', !!S.logo); el.innerHTML = logoInner(); });
+}
+/* Memperkecil gambar logo di peramban agar muat di satu sel Google Sheet (maks 40.000 karakter). */
+function compressLogo(file) {
+  return new Promise((resolve, reject) => {
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { reject(new Error('Gunakan gambar berformat PNG, JPG, atau WebP.')); return; }
+    if (file.size > 8 * 1024 * 1024) { reject(new Error('Ukuran berkas terlalu besar (maksimal 8 MB).')); return; }
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      try {
+        const LIMIT = 40000, sizes = [192, 160, 128, 96, 64];
+        for (let i = 0; i < sizes.length; i++) {
+          const k = Math.min(1, sizes[i] / Math.max(img.width, img.height));
+          const w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k));
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          let out = c.toDataURL('image/png');
+          if (out.length > LIMIT) {
+            const c2 = document.createElement('canvas'); c2.width = w; c2.height = h;
+            const x2 = c2.getContext('2d'); x2.fillStyle = '#ffffff'; x2.fillRect(0, 0, w, h); x2.drawImage(img, 0, 0, w, h);
+            out = c2.toDataURL('image/jpeg', 0.85);
+          }
+          if (out.length <= LIMIT && /^data:image\/(png|jpeg);base64,/.test(out)) { resolve(out); return; }
         }
+        reject(new Error('Gambar terlalu rumit untuk dijadikan logo. Pilih gambar yang lebih sederhana.'));
+      } catch (e) { reject(new Error('Gambar tidak dapat diproses.')); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Berkas bukan gambar yang valid.')); };
+    img.src = url;
+  });
+}
 
-        // Database 50 Soal Pilihan Ganda
-        const questionsDatabase = [
-            // ANALYTICAL EXPOSITION (1-17)
-            { q: "What is the primary purpose of an analytical exposition text?", options: ["To amuse or entertain the readers", "To persuade the reader that a topic is an important matter", "To describe a specific person, place, or thing", "To instruct how to operate something", "To recount past events chronologically"], answer: 1 },
-            { q: "Which of the following represents the correct structure of an analytical exposition text?", options: ["Orientation - Complication - Resolution", "Identification - Description", "Thesis - Arguments - Reiteration", "General Statement - Sequenced Explanation", "Goal - Materials - Steps"], answer: 2 },
-            { q: "The final paragraph in an analytical exposition text which restates the writer's stance is called...", options: ["Recommendation", "Reiteration", "Complication", "Resolution", "Identification"], answer: 1 },
-            { q: "What is the function of the 'Thesis' in an analytical exposition?", options: ["To detail the arguments", "To introduce the topic and indicate the writer's position", "To conclude the discussion", "To provide statistical evidence", "To summarize all paragraphs"], answer: 1 },
-            { q: "Which grammatical tense is predominantly used in analytical exposition texts?", options: ["Simple Past Tense", "Present Continuous Tense", "Simple Present Tense", "Past Perfect Tense", "Future Tense"], answer: 2 },
-            { q: "Internal conjunctions such as 'firstly', 'secondly', and 'furthermore' are used to...", options: ["Connect sentences and structure arguments", "Express past experiences", "Describe physical appearances", "Show command and requests", "Ask direct questions"], answer: 0 },
-            { q: "'From the facts above, it can be concluded that learning English is essential.' This sentence is located in the...", options: ["Thesis", "Argument 1", "Argument 2", "Reiteration", "Complication"], answer: 3 },
-            { q: "In the sentence 'Air pollution is severe because vehicles emit toxic gases', the word 'because' indicates...", options: ["Contrast", "Addition", "Causal relationship", "Time sequence", "Condition"], answer: 2 },
-            { q: "Which of the following is NOT a typical example of an analytical exposition text?", options: ["An editorial in a newspaper", "A speech regarding environmental protection", "A legend of a mountain", "An essay about the harms of smoking", "A letter to the editor about public transport"], answer: 2 },
-            { q: "An argument section in analytical exposition contains...", options: ["A twist in the story", "Point and elaboration/evidence", "Step-by-step instructions", "Character dialogue", "A moral recommendation"], answer: 1 },
-            { q: "Evaluative language reflects the writer's attitude. An example of an evaluative word is...", options: ["Building", "Crucial", "Yesterday", "Run", "Green"], answer: 1 },
-            { q: "What is the Indonesian meaning of 'Reiteration' in text structure?", options: ["Penegasan kembali", "Latar belakang", "Penyelesaian masalah", "Langkah kerja", "Uraian fakta"], answer: 0 },
-            { q: "'It is obvious that vocational skills are vital for future careers.' The word 'vital' is closest in meaning to...", options: ["Unimportant", "Crucial", "Secondary", "Difficult", "Optional"], answer: 1 },
-            { q: "Select the most suitable Thesis statement for 'Benefits of Exercise':", options: ["I went jogging yesterday morning.", "Exercise is an activity done by moving muscles.", "I strongly believe that regular exercise is essential for physical and mental health.", "How to exercise effectively at home.", "Many people do not like working out."], answer: 2 },
-            { q: "'Moreover, recycling reduces the volume of landfill waste.' The word 'Moreover' functions to...", options: ["Contrast ideas", "Add an supporting argument", "Summarize the text", "State a problem", "Show time order"], answer: 1 },
-            { q: "To make an analytical exposition convincing, arguments must be supported by...", options: ["Fictional stories", "Unverified rumors", "Facts, statistics, and logical reasoning", "Personal myths", "Humorous anecdotes"], answer: 2 },
-            { q: "Modal verbs like 'should' or 'must' in analytical exposition are used to...", options: ["Express past events", "Emphasize necessity or strong opinion", "Ask polite permission", "State uncertainty", "Describe continuous action"], answer: 1 },
+/* ============================ NAVIGASI, LOGIN, KERANGKA ============================ */
+const NAV = {
+  admin: [['dashboard', 'Dashboard', 'home'], ['guru', 'Data Guru', 'users'], ['master', 'Kelas & Mapel', 'layers'], ['jadwal', 'Jadwal Guru', 'calendar'], ['piket', 'Piket & Pengganti', 'swap'], ['pengaturan', 'Pengaturan Sekolah', 'sliders'], ['rekap', 'Rekap Presensi', 'check'], ['izin', 'Izin Guru', 'mail'], ['jurnal', 'Jurnal Kelas', 'book'], ['laporan', 'Laporan & Unduhan', 'download'], ['password', 'Ganti Password', 'lock']],
+  guru: [['beranda', 'Beranda', 'home'], ['piketku', 'Piket & Pengganti', 'swap'], ['jurnalku', 'Jurnal Saya', 'book'], ['izinku', 'Pengajuan Izin', 'mail'], ['riwayat', 'Riwayat Presensi', 'clock'], ['profil', 'Profil & Password', 'user']]
+};
+const P = {};
+const ACT = {};
+const FORMS = {};
+let clockTimer = null, slotTimer = null;
 
-            // DEGREES OF COMPARISON (18-34)
-            { q: "My current laptop is ... than my old one.", options: ["fast", "faster", "fastest", "more fast", "most fast"], answer: 1 },
-            { q: "This is the ... movie I have ever watched in my life.", options: ["more exciting", "exciting", "most exciting", "excitinger", "as exciting"], answer: 2 },
-            { q: "A motorcycle is not as ... as a sports car.", options: ["expensive", "more expensive", "most expensive", "expensiver", "expensively"], answer: 0 },
-            { q: "Yesterday was bad, but today's weather is even ...", options: ["bad", "worse", "worst", "bader", "more bad"], answer: 1 },
-            { q: "Among all the students in the class, Budi is the ...", options: ["tall", "taller", "tallest", "more tall", "most tall"], answer: 2 },
-            { q: "Your project result is good, but her result is ...", options: ["good", "better", "best", "gooder", "more good"], answer: 1 },
-            { q: "She can speak English as ... as a native speaker.", options: ["fluent", "fluently", "more fluently", "most fluently", "fluenter"], answer: 1 },
-            { q: "The final exam was ... than we originally expected.", options: ["easy", "easier", "easiest", "more easy", "most easy"], answer: 1 },
-            { q: "Which of the following sentences is grammatically correct?", options: ["He is the more intelligent student in class.", "She is smarter than her brother.", "They are the most smartest team.", "This building is more tall than that one.", "I am as taller as you."], answer: 1 },
-            { q: "Mount Everest is the ... peak on Earth.", options: ["high", "higher", "highest", "more high", "most high"], answer: 2 },
-            { q: "My house is located ... from the school than yours.", options: ["far", "farther", "farthest", "more far", "farer"], answer: 1 },
-            { q: "I have ... pocket money left than my younger sister.", options: ["little", "less", "least", "fewer", "few"], answer: 1 },
-            { q: "The workshop room is as ... as the computer laboratory.", options: ["spacious", "more spacious", "most spacious", "spaciouser", "spaciously"], answer: 0 },
-            { q: "Mr. Hendra is the ... employee in our department.", options: ["hard-working", "more hard-working", "most hard-working", "hard-workinger", "hard-workingest"], answer: 2 },
-            { q: "Fresh water is ... for your body than sugary drinks.", options: ["good", "better", "best", "healthier", "healthy"], answer: 1 },
-            { q: "My grandfather is ... than my grandmother.", options: ["old", "older", "oldest", "elder", "more old"], answer: 1 },
-            { q: "Identify the sentence that uses the SUPERLATIVE degree correctly:", options: ["He runs as fast as a deer.", "This road is wider than the previous one.", "Tokek is the largest lizard in this area.", "She is more patient than her sister.", "My bag is as heavy as yours."], answer: 2 },
+function today() { return nowJ().date; }
+function monthStart(d) { return d.slice(0, 8) + '01'; }
+function fld(label, inner) { return '<div><label class="l">' + esc(label) + '</label>' + inner + '</div>'; }
+function dateIn(name, v) { return '<input class="inp" type="date" name="' + name + '" value="' + esc(v) + '">'; }
+function selIn(name, options, sel) { return '<select class="inp" name="' + name + '">' + optHtml(options, sel) + '</select>'; }
+async function refs(force) {
+  if (S.refs && !force) return S.refs;
+  const r = await Promise.all([callQ('listGuru'), callQ('listKelas'), callQ('listMapel')]);
+  S.refs = { guru: r[0], kelas: r[1], mapel: r[2] };
+  return S.refs;
+}
+function guruOpts(list, first) { return opts(list, 'username', (g) => g.nama + (g.nip ? ' (' + g.nip + ')' : ''), first); }
+function cut5(t) { return t && t !== '-' ? String(t).slice(0, 5) : (t || '-'); }
 
-            // AGREEMENT & DISAGREEMENT (35-50)
-            { q: "A: 'I think we should implement green energy in our school.'<br>B: '... It will greatly reduce pollution.'", options: ["I disagree", "I don't think so", "I completely agree", "I am doubtful", "I oppose that"], answer: 2 },
-            { q: "X: 'The new rule regarding school uniforms is too strict.'<br>Y: '... It helps build discipline among students.'", options: ["I agree with you", "I don't think so", "You are totally right", "Absolutely", "I am on your side"], answer: 1 },
-            { q: "A: 'Let me order fried rice for lunch.'<br>B: '... I was just about to suggest that!'", options: ["That's a terrible idea", "I couldn't agree more", "I disagree", "No way", "I doubt it"], answer: 1 },
-            { q: "Which of the following is an expression of DISAGREEMENT?", options: ["I share the same view.", "That is exactly what I think.", "I am afraid I have to disagree with you.", "I agree 100 percent.", "You have a very good point."], answer: 2 },
-            { q: "Rina: 'English is the easiest subject in school.'<br>Siti: '... I find Mathematics much easier.'", options: ["I am not sure about that", "I agree completely", "Exactly", "You are perfectly right", "I feel the same way"], answer: 0 },
-            { q: "Which phrase indicates PARTIAL agreement?", options: ["I totally disagree with your idea.", "I completely agree with you.", "I agree up to a point, but we need to consider the cost.", "You are completely wrong.", "Absolutely spot on!"], answer: 2 },
-            { q: "A: 'We should ban single-use plastics immediately.'<br>B: 'I agree with you, but we must provide eco-friendly alternatives first.'<br>B's statement shows...", options: ["Total disagreement", "Total agreement", "Partial agreement", "Complete ignorance", "Hesitation"], answer: 2 },
-            { q: "A: 'SMK graduates possess practical skills ready for industry.'<br>B: 'Exactly!'<br>What does B mean?", options: ["B disagrees with A", "B fully agrees with A", "B is confused by A", "B is asking for proof", "B refuses the opinion"], answer: 1 },
-            { q: "How can you politely express strong disagreement in a formal discussion?", options: ["You are stupid.", "That's completely wrong!", "I see your point, but I hold a different perspective.", "Shut up, that's false.", "I agree with everything."], answer: 2 },
-            { q: "A: 'Our class needs a new air conditioner.'<br>B: '...' (Expressing strong agreement)", options: ["I disagree.", "I don't think so.", "No doubt about it!", "I am not with you.", "That is incorrect."], answer: 2 },
-            { q: "When someone says 'I couldn't agree more', it implies that they...", options: ["Disagree completely", "Agree partially", "Agree completely", "Are undecided", "Have no opinion"], answer: 2 },
-            { q: "A: 'The seminar was extremely boring.'<br>B: '... I nearly fell asleep during the presentation.'", options: ["I don't think so", "I completely disagree", "You are absolutely right", "I am not sure", "I doubt it"], answer: 2 },
-            { q: "Which of the following phrases expresses AGREEMENT?", options: ["I don't buy that.", "That makes total sense to me.", "I totally reject that assertion.", "You must be joking.", "I don't think that is true."], answer: 1 },
-            { q: "A: 'We must submit our assignment today.'<br>B: 'I don't agree. The deadline is next Monday.'<br>In this dialogue, B...", options: ["Accepts A's opinion", "Agrees with A", "Disagrees with A", "Gives advice to A", "Requests clarification"], answer: 2 },
-            { q: "X: 'Teamwork produces better outcomes than working alone.'<br>Y: 'I am on the same page.'<br>The idiom 'on the same page' means...", options: ["I disagree", "I am reading the same book", "I agree completely", "I am confused", "I don't care"], answer: 2 },
-            { q: "A: 'Online learning is much more effective than offline learning.'<br>B: 'I beg to differ.'<br>What does B express?", options: ["B begs for help", "B completely agrees", "B respectfully disagrees", "B wants to leave the meeting", "B supports A's opinion"], answer: 2 }
-        ];
+function showLogin(msg) {
+  clearInterval(clockTimer); clearInterval(slotTimer); gpsStop();
+  S.token = null; S.user = null; S.refs = null; S.cache = {};
+  Store.del('pgm_s');
+  $('#pgShell').classList.add('hidden');
+  $('#pgLogin').classList.remove('hidden');
+  renderLogin(msg);
+}
+function forceLogout(msg) {
+  $$('#pgModals .mb').forEach((m) => m.remove());
+  showLogin(msg || 'Sesi Anda telah berakhir. Silakan login kembali.');
+}
+function renderLogin(msg) {
+  const el = $('#pgLogin');
+  el.innerHTML = `<div class="login-art">
+    <div style="display:flex;align-items:center;gap:12px;position:relative;z-index:1">${logoBox()}<b style="font-size:16px">Presensi Guru Mapel</b></div>
+    <div style="position:relative;z-index:1"><h1>Presensi mengajar yang jujur, langsung dari sekolah.</h1>
+      <p>Jadwal, presensi berbasis lokasi, jurnal kelas, dan laporan kehadiran guru dalam satu aplikasi.</p>
+      <div class="feat"><div>${ico('target')}<span>Presensi hanya bisa dilakukan di area sekolah menggunakan GPS.</span></div><div>${ico('book')}<span>Jurnal kelas diisi setelah presensi dan bisa diunduh.</span></div><div>${ico('download')}<span>Laporan kehadiran, izin, dan tidak hadir dalam Excel atau PDF.</span></div></div></div>
+    <div class="sm" style="opacity:.7;position:relative;z-index:1">${esc(S.sekolah || '')}</div></div>
+  <div class="login-form"><div class="login-card">
+    ${logoBox('margin-bottom:16px')}
+    <h2>Masuk ke aplikasi</h2>
+    <p class="muted" style="margin:4px 0 18px">${esc(S.sekolah || 'Gunakan akun yang diberikan oleh admin sekolah.')}</p>
+    ${msg ? '<div class="alert warn"><div>' + esc(msg) + '</div></div>' : ''}
+    <div id="lgErr"></div>
+    <form id="lgForm" novalidate>
+      <div style="margin-bottom:12px"><label class="l" for="lgU">Username</label><input class="inp" id="lgU" name="u" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+      <div style="margin-bottom:16px"><label class="l" for="lgP">Password</label><div class="pw"><input class="inp" id="lgP" name="p" type="password" autocomplete="current-password"><button type="button" data-act="pwtoggle" aria-label="Tampilkan password">${ico('eye', 'sm')}</button></div></div>
+      <button class="btn lg block" type="submit">Masuk</button>
+    </form>
+    ${IS_PREVIEW ? '<div class="demo"><b>Mode Pratinjau (data dummy)</b><br>Admin: <code>admin</code> / <code>edudigital</code><br>Guru: <code>guru</code> / <code>edudigital</code><br><button type="button" class="btn ghost sm" data-act="demo" data-u="admin">Isi akun Admin</button><button type="button" class="btn ghost sm" data-act="demo" data-u="guru">Isi akun Guru</button></div>' : ''}
+  </div></div>`;
+  $('#lgForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const u = $('#lgU').value.trim(), p = $('#lgP').value;
+    $('#lgErr').innerHTML = '';
+    if (!u || !p) { $('#lgErr').innerHTML = '<div class="ferr">Username dan password wajib diisi.</div>'; return; }
+    try { await doLogin(u, p); } catch (err) { $('#lgErr').innerHTML = '<div class="ferr">' + esc(err.message) + '</div>'; }
+  });
+}
+async function doLogin(u, p) {
+  const d = await call('login', { username: u, password: p });
+  S.token = d.token; S.user = d.user; S.settings = d.pengaturan; S.sekolah = d.pengaturan.nama_sekolah; S.logo = d.logo || ''; syncClock(d.waktu);
+  Store.set('pgm_s', JSON.stringify({ t: d.token }));
+  await enterApp();
+}
+function forcePw() {
+  return new Promise((res) => {
+    formModal({
+      title: 'Ganti Password Wajib', closable: false, submitText: 'Simpan Password',
+      intro: 'Demi keamanan, ganti password bawaan Anda sebelum melanjutkan.',
+      fields: [{ n: 'password_lama', l: 'Password saat ini', t: 'password', req: true, full: true }, { n: 'password_baru', l: 'Password baru (minimal 6 karakter)', t: 'password', req: true, full: true }, { n: 'konfirmasi', l: 'Ulangi password baru', t: 'password', req: true, full: true }],
+      onSubmit: async (v) => {
+        if (v.password_baru !== v.konfirmasi) throw new Error('Konfirmasi password tidak sama.');
+        await api('changePassword', { password_lama: v.password_lama, password_baru: v.password_baru });
+        S.user.wajib_ganti = false; toast('Password berhasil diganti.'); res();
+      }
+    });
+  });
+}
+async function enterApp() {
+  $('#pgLogin').classList.add('hidden');
+  const sh = $('#pgShell');
+  sh.classList.remove('hidden');
+  const u = S.user;
+  sh.innerHTML = `<aside class="side"><div class="side-h">${logoBox()}<div><b>Presensi Guru</b><span>${esc(S.sekolah)}</span></div></div>
+    <nav class="nav">${NAV[u.role].map((n) => '<a data-act="nav" data-p="' + n[0] + '" id="nav-' + n[0] + '" role="button" tabindex="0">' + ico(n[2]) + '<span>' + n[1] + '</span></a>').join('')}</nav>
+    <div class="side-f"><div class="av">${esc((u.nama.trim()[0] || '?').toUpperCase())}</div><div class="who"><b>${esc(u.nama)}</b><span>${esc(u.role)}</span></div><button data-act="logout" title="Keluar" aria-label="Keluar">${ico('logout', 'sm')}</button></div></aside>
+    <div class="scrim" data-act="closeNav"></div>
+    <div class="main"><div class="top"><button class="burger" data-act="toggleNav" aria-label="Menu">${ico('menu')}</button><h2 id="pgTitle"></h2>${IS_PREVIEW ? '<span class="pv">PRATINJAU \u00b7 DATA DUMMY</span>' : ''}<span class="clock" id="pgClock"></span></div>
+    <div class="content" id="pgContent"></div></div>`;
+  clearInterval(clockTimer);
+  const tick = () => { const n = nowJ(); const c = $('#pgClock'); if (c) c.textContent = hariOf(n.date) + ', ' + fmtTgl(n.date) + ' \u00b7 ' + n.time + ':' + n.sec + ' WIB'; };
+  tick(); clockTimer = setInterval(tick, 1000);
+  if (u.wajib_ganti) await forcePw();
+  go(u.role === 'admin' ? 'dashboard' : 'beranda');
+}
+async function go(page) {
+  $('#pgShell').classList.remove('open');
+  gpsStop(); clearInterval(slotTimer);
+  S.page = page;
+  $$('.nav a').forEach((a) => a.classList.toggle('on', a.getAttribute('data-p') === page));
+  const nv = NAV[S.user.role].find((n) => n[0] === page);
+  $('#pgTitle').textContent = nv ? nv[1] : '';
+  const box = $('#pgContent');
+  const el = document.createElement('div');
+  el.className = 'wrap';
+  el.innerHTML = '<div class="sk"></div><div class="sk"></div>';
+  box.innerHTML = ''; box.appendChild(el); box.scrollTop = 0;
+  try { await P[page](el); } catch (e) {
+    if (S.page === page && S.token) el.innerHTML = '<div class="card"><div class="empty">' + esc(e.message) + '<br><br><button class="btn" data-act="reload">Coba lagi</button></div></div>';
+  }
+}
+function stat(label, val, color) { return '<div class="stat" style="--c:' + color + '"><small>' + esc(label) + '</small><b>' + esc(val) + '</b></div>'; }
+function alertBox(cls, html, btn) { return '<div class="alert ' + cls + '"><div>' + html + '</div>' + (btn || '') + '</div>'; }
+function guruTd(r) { return '<b>' + esc(r.nama_guru) + '</b>' + (r.nip ? '<div class="muted sm">' + esc(r.nip) + '</div>' : ''); }
+function waktuTd(r) { return esc(r.jam_mulai) + '\u2013' + esc(r.jam_selesai) + (r.jam_ke ? '<div class="muted sm">Jam ke-' + esc(r.jam_ke) + '</div>' : ''); }
 
-        // Algoritma Pengacak Array (Fisher-Yates)
-        function shuffle(array) {
-            let currentIndex = array.length, randomIndex;
-            while (currentIndex != 0) {
-                randomIndex = Math.floor(Math.random() * currentIndex);
-                currentIndex--;
-                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
-            }
-            return array;
-        }
+/* ============================ ADMIN: DASHBOARD ============================ */
+P.dashboard = async (el) => {
+  const d = await callQ('dashboard');
+  syncClock(d.waktu);
+  const c = d.hitung, tot = c.slot || 1;
+  S.sekolah = d.nama_sekolah;
+  const seg = (n, col) => '<i style="width:' + (n * 100 / tot) + '%;background:' + col + '"></i>';
+  const cols1 = [{ h: 'Guru', f: guruTd, s: (r) => r.nama_guru }, { h: 'Kelas / Mapel', f: (r) => esc(r.kelas) + '<div class="muted sm">' + esc(r.mapel) + '</div>', s: (r) => r.kelas + ' ' + r.mapel }, { h: 'Waktu', f: waktuTd, c: 'nw' }, { h: 'Status', f: (r) => stChip(r.status) + (r.jam_presensi && r.jam_presensi !== '-' ? '<div class="muted sm">' + cut5(r.jam_presensi) + '</div>' : ''), c: 'nw' }];
+  el.innerHTML = pageHead('Dashboard', fmtTglHari(d.waktu.date) + ' \u00b7 ' + esc(d.nama_sekolah)) +
+    (!d.lokasi_diatur ? alertBox('warn', '<b>Titik lokasi sekolah belum diatur.</b> Guru belum bisa presensi sebelum Anda menyimpan koordinat dan radius sekolah.', '<button class="btn sm" data-act="nav" data-p="pengaturan">Atur sekarang</button>') : '') +
+    (d.libur ? alertBox('', 'Hari ini libur: <b>' + esc(d.libur) + '</b>. Presensi dinonaktifkan dan tidak dihitung sebagai tidak hadir.') : '') +
+    (d.izin_menunggu ? alertBox('', '<b>' + d.izin_menunggu + ' pengajuan izin</b> menunggu persetujuan Anda.', '<button class="btn sm" data-act="nav" data-p="izin">Tinjau</button>') : '') +
+    (c.kosong ? alertBox('warn', '<b>' + c.kosong + ' kelas</b> ditinggal guru dan belum ada guru pengganti.', '<button class="btn sm" data-act="nav" data-p="piket">Tunjuk pengganti</button>') : '') +
+    '<div class="stats">' + stat('Jadwal hari ini', c.slot, '#0f766e') + stat('Hadir', c.hadir, '#16a34a') + stat('Terlambat', c.terlambat, '#f59e0b') + stat('Izin', c.izin, '#3b82f6') + stat('Tidak hadir', c.tidak_hadir, '#dc2626') + stat('Belum berlangsung', c.belum, '#94a3b8') + stat('Butuh pengganti', c.kosong, '#e11d48') + stat('Sudah diganti', c.diganti, '#9333ea') + '</div>' +
+    '<div class="card"><div class="ch">Komposisi presensi hari ini<span class="muted sm">Jurnal terisi: ' + c.jurnal_sudah + ' dari ' + (c.jurnal_sudah + c.jurnal_belum) + ' kelas yang sudah presensi</span></div>' +
+    (c.slot ? '<div class="bar">' + seg(c.hadir, '#16a34a') + seg(c.terlambat, '#f59e0b') + seg(c.izin, '#3b82f6') + seg(c.tidak_hadir, '#dc2626') + seg(c.belum, '#cbd5e1') + '</div><div class="muted sm">' + d.guru_aktif + ' guru aktif \u00b7 Hijau hadir, kuning terlambat, biru izin, merah tidak hadir, abu-abu belum berlangsung.</div>' : '<div class="muted">Tidak ada jadwal mengajar hari ini.</div>') + '</div>' +
+    '<div class="grid2"><div class="card"><div class="ch">Perlu perhatian</div>' + tbl('dp1', cols1, d.perhatian, { search: false, size: 12, empty: 'Tidak ada yang tidak hadir atau terlambat. \ud83c\udf89' }) + '</div>' +
+    '<div class="card"><div class="ch">Presensi terbaru</div>' + tbl('dp2', cols1, d.terbaru, { search: false, size: 12, empty: 'Belum ada presensi hari ini.' }) + '</div></div>';
+  tblDraw('dp1'); tblDraw('dp2');
+};
 
-        let currentStudent = { name: '', class: '' };
-        let activeQuizData = [];
+/* ============================ ADMIN: DATA GURU ============================ */
+P.guru = async (el) => {
+  const rows = await callQ('listGuru');
+  S.cache.guru = rows;
+  const cols = [
+    { h: 'Nama', f: (r) => '<b>' + esc(r.nama) + '</b><div class="muted sm">@' + esc(r.username) + (r.nip ? ' \u00b7 NIP ' + esc(r.nip) : '') + '</div>', s: (r) => r.nama + ' ' + r.username + ' ' + r.nip },
+    { h: 'No. HP', k: 'no_hp', c: 'nw' },
+    { h: 'Jadwal aktif', f: (r) => r.jumlah_jadwal + ' kelas', c: 'nw' },
+    { h: 'Status', f: (r) => stChip(r.status) + (r.wajib_ganti === 'YA' ? '<div class="muted sm">Belum ganti password</div>' : ''), c: 'nw' },
+    { h: 'Aksi', c: 'nw', f: (r) => '<div class="acts"><button class="btn ghost sm" data-act="editGuru" data-id="' + r.id_user + '">' + ico('edit', 'sm') + ' Edit</button><button class="btn ghost sm" data-act="resetGuru" data-id="' + r.id_user + '">Reset PW</button><button class="btn warn sm" data-act="toggleGuru" data-id="' + r.id_user + '">' + (r.status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan') + '</button><button class="btn danger sm" data-act="delGuru" data-id="' + r.id_user + '" aria-label="Hapus">' + ico('trash', 'sm') + '</button></div>' }
+  ];
+  el.innerHTML = pageHead('Data Guru', 'Kelola akun guru. Upload massal memakai Excel/CSV; password awal guru baru adalah <b>guru2026</b> dan wajib diganti saat login pertama.',
+    '<button class="btn ghost" data-act="tplGuru">' + ico('download', 'sm') + ' Template</button><button class="btn ghost" data-act="uploadGuru">' + ico('upload', 'sm') + ' Upload Excel/CSV</button><button class="btn" data-act="addGuru">' + ico('plus', 'sm') + ' Tambah Guru</button>') +
+    '<div class="card">' + tbl('guru', cols, rows, { empty: 'Belum ada data guru. Tambahkan satu per satu atau upload dari Excel.' }) + '</div>';
+  tblDraw('guru');
+};
+const guruFields = (edit) => [
+  { n: 'nama', l: 'Nama lengkap', req: true, full: true }, { n: 'nip', l: 'NIP' }, { n: 'no_hp', l: 'No. HP', t: 'tel' },
+  { n: 'username', l: 'Username', ro: edit, help: edit ? 'Username tidak dapat diubah.' : 'Kosongkan untuk memakai NIP. Huruf kecil/angka/titik/strip.', full: !edit }
+].concat(edit ? [{ n: 'status', l: 'Status', t: 'select', opts: [['Aktif', 'Aktif'], ['Nonaktif', 'Nonaktif']] }] : []);
+ACT.addGuru = () => formModal({
+  title: 'Tambah Guru', fields: guruFields(false), submitText: 'Tambah Guru',
+  onSubmit: async (v) => {
+    const r = await api('saveGuru', v); S.refs = null;
+    infoModal('Guru berhasil ditambahkan', '<dl class="kv"><dt>Username</dt><dd><b>' + esc(r.username) + '</b></dd><dt>Password awal</dt><dd><b>' + esc(r.password_awal) + '</b> (wajib diganti saat login pertama)</dd></dl>');
+    go('guru');
+  }
+});
+ACT.editGuru = (b) => {
+  const g = S.cache.guru.find((x) => x.id_user === b.getAttribute('data-id'));
+  if (g) formModal({ title: 'Edit Guru', fields: guruFields(true), values: g, onSubmit: async (v) => { v.id_user = g.id_user; await api('saveGuru', v); S.refs = null; toast('Data guru diperbarui.'); go('guru'); } });
+};
+ACT.resetGuru = async (b) => {
+  const g = S.cache.guru.find((x) => x.id_user === b.getAttribute('data-id'));
+  if (!g || !(await confirmBox('Reset password <b>' + esc(g.nama) + '</b> ke password awal? Guru harus menggantinya saat login berikutnya.'))) return;
+  const r = await call('resetPassword', { id_user: g.id_user });
+  infoModal('Password direset', 'Password awal <b>' + esc(g.nama) + '</b> sekarang: <b>' + esc(r.password_awal) + '</b>');
+  go('guru');
+};
+ACT.toggleGuru = async (b) => {
+  const g = S.cache.guru.find((x) => x.id_user === b.getAttribute('data-id'));
+  if (!g || !(await confirmBox((g.status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan') + ' akun <b>' + esc(g.nama) + '</b>?' + (g.status === 'Aktif' ? '<br>Guru tidak bisa login dan jadwalnya tidak dihitung dalam laporan.' : '')))) return;
+  await call('toggleGuru', { id_user: g.id_user }); S.refs = null; toast('Status guru diperbarui.'); go('guru');
+};
+ACT.delGuru = async (b) => {
+  const g = S.cache.guru.find((x) => x.id_user === b.getAttribute('data-id'));
+  if (!g || !(await confirmBox('Hapus akun <b>' + esc(g.nama) + '</b> secara permanen?', { danger: true, ok: 'Hapus' }))) return;
+  await call('deleteGuru', { id_user: g.id_user }); S.refs = null; toast('Guru dihapus.'); go('guru');
+};
+ACT.tplGuru = () => downloadTemplate('guru');
+ACT.uploadGuru = () => uploadModal({
+  title: 'Upload Data Guru', kind: 'guru', cols: [['nip', 'NIP'], ['nama', 'Nama'], ['username', 'Username'], ['no_hp', 'No. HP']],
+  help: 'Kolom: <b>NIP, Nama, Username, No HP</b> (Username boleh kosong, otomatis memakai NIP). Guru yang sudah ada diperbarui datanya tanpa mengubah password.',
+  send: (rows) => api('uploadGuru', { rows: rows }), resultTitle: 'Hasil Upload Guru',
+  resultLines: (r) => [['Ditambahkan', r.ditambah, '#16a34a'], ['Diperbarui', r.diperbarui, '#3b82f6'], ['Dilewati/gagal', r.gagal, '#dc2626']],
+  done: () => { S.refs = null; go('guru'); }
+});
 
-        function startQuiz() {
-            const nameInput = document.getElementById('student-name').value.trim();
-            const classInput = document.getElementById('student-class').value.trim();
+/* ============================ ADMIN: KELAS & MAPEL ============================ */
+P.master = async (el) => {
+  const r = await refs(true);
+  S.cache.kelas = r.kelas; S.cache.mapel = r.mapel;
+  const kc = [{ h: 'Kelas', k: 'nama_kelas' }, { h: 'Tingkat', k: 'tingkat' }, { h: 'Aksi', c: 'nw', f: (x) => '<div class="acts"><button class="btn ghost sm" data-act="editKelas" data-id="' + x.id_kelas + '">' + ico('edit', 'sm') + '</button><button class="btn danger sm" data-act="delKelas" data-id="' + x.id_kelas + '">' + ico('trash', 'sm') + '</button></div>' }];
+  const mc = [{ h: 'Mata pelajaran', k: 'nama_mapel' }, { h: 'Kode', k: 'kode_mapel' }, { h: 'Aksi', c: 'nw', f: (x) => '<div class="acts"><button class="btn ghost sm" data-act="editMapel" data-id="' + x.id_mapel + '">' + ico('edit', 'sm') + '</button><button class="btn danger sm" data-act="delMapel" data-id="' + x.id_mapel + '">' + ico('trash', 'sm') + '</button></div>' }];
+  el.innerHTML = pageHead('Kelas & Mata Pelajaran', 'Daftar kelas dan mata pelajaran dipakai pada jadwal. Upload jadwal otomatis menambah kelas/mapel yang belum ada.') +
+    '<div class="grid2"><div class="card"><div class="ch">Kelas <button class="btn sm" data-act="addKelas">' + ico('plus', 'sm') + ' Tambah</button></div>' + tbl('kelas', kc, r.kelas, { size: 10, empty: 'Belum ada kelas.' }) + '</div>' +
+    '<div class="card"><div class="ch">Mata pelajaran <button class="btn sm" data-act="addMapel">' + ico('plus', 'sm') + ' Tambah</button></div>' + tbl('mapel', mc, r.mapel, { size: 10, empty: 'Belum ada mata pelajaran.' }) + '</div></div>';
+  tblDraw('kelas'); tblDraw('mapel');
+};
+const masterForm = (kind, rec) => formModal({
+  title: (rec ? 'Edit ' : 'Tambah ') + (kind === 'kelas' ? 'Kelas' : 'Mata Pelajaran'),
+  fields: kind === 'kelas' ? [{ n: 'nama_kelas', l: 'Nama kelas', req: true, full: true, ph: 'contoh: VII A' }, { n: 'tingkat', l: 'Tingkat', full: true, ph: 'contoh: VII' }] : [{ n: 'nama_mapel', l: 'Nama mata pelajaran', req: true, full: true }, { n: 'kode_mapel', l: 'Kode', full: true, ph: 'contoh: MTK' }],
+  values: rec || {},
+  onSubmit: async (v) => { if (rec) v[kind === 'kelas' ? 'id_kelas' : 'id_mapel'] = rec[kind === 'kelas' ? 'id_kelas' : 'id_mapel']; if (kind === 'kelas') await api('saveKelas', v); else await api('saveMapel', v); S.refs = null; toast('Tersimpan.'); go('master'); }
+});
+ACT.addKelas = () => masterForm('kelas');
+ACT.addMapel = () => masterForm('mapel');
+ACT.editKelas = (b) => masterForm('kelas', S.cache.kelas.find((x) => x.id_kelas === b.getAttribute('data-id')));
+ACT.editMapel = (b) => masterForm('mapel', S.cache.mapel.find((x) => x.id_mapel === b.getAttribute('data-id')));
+ACT.delKelas = async (b) => { if (!(await confirmBox('Hapus kelas ini?', { danger: true, ok: 'Hapus' }))) return; await call('deleteKelas', { id_kelas: b.getAttribute('data-id') }); S.refs = null; toast('Kelas dihapus.'); go('master'); };
+ACT.delMapel = async (b) => { if (!(await confirmBox('Hapus mata pelajaran ini?', { danger: true, ok: 'Hapus' }))) return; await call('deleteMapel', { id_mapel: b.getAttribute('data-id') }); S.refs = null; toast('Mata pelajaran dihapus.'); go('master'); };
 
-            if (!nameInput || !classInput) {
-                alert('Mohon isi Nama Lengkap dan Kelas/Jurusan Anda terlebih dahulu!');
-                return;
-            }
+/* ============================ ADMIN: JADWAL ============================ */
+P.jadwal = async (el) => {
+  const [r, list] = await Promise.all([refs(true), callQ('listJadwal', {})]);
+  S.cache.jadwal = list;
+  const cols = [
+    { h: 'Hari', f: (x) => '<b>' + esc(x.hari) + '</b>', k: 'hari', c: 'nw' },
+    { h: 'Waktu', f: waktuTd, c: 'nw', s: (x) => x.jam_mulai + ' ' + x.jam_selesai },
+    { h: 'Guru', f: guruTd, s: (x) => x.nama_guru + ' ' + x.nip },
+    { h: 'Kelas', k: 'kelas' }, { h: 'Mata pelajaran', k: 'mapel' },
+    { h: 'Status', f: (x) => stChip(x.status) + '<div class="muted sm">sejak ' + fmtTgl(x.berlaku_mulai) + '</div>', c: 'nw' },
+    { h: 'Aksi', c: 'nw', f: (x) => '<div class="acts"><button class="btn ghost sm" data-act="editJadwal" data-id="' + x.id_jadwal + '">' + ico('edit', 'sm') + ' Edit</button><button class="btn danger sm" data-act="delJadwal" data-id="' + x.id_jadwal + '">' + ico('trash', 'sm') + '</button></div>' }
+  ];
+  el.innerHTML = pageHead('Jadwal Guru', 'Jadwal mengajar per hari, jam, kelas, dan mata pelajaran. Guru hanya melihat dan presensi pada jadwal miliknya.',
+    '<button class="btn ghost" data-act="tplJadwal">' + ico('download', 'sm') + ' Template</button><button class="btn ghost" data-act="uploadJadwal">' + ico('upload', 'sm') + ' Upload Excel/CSV</button><button class="btn" data-act="addJadwal">' + ico('plus', 'sm') + ' Tambah Jadwal</button>') +
+    '<div class="card"><div class="filters" style="margin-bottom:12px">' + fld('Guru', '<select class="inp sm" id="jfG">' + optHtml(guruOpts(r.guru, 'Semua guru')) + '</select>') + fld('Hari', '<select class="inp sm" id="jfH">' + optHtml([['', 'Semua hari']].concat(HARI7.map((h) => [h, h]))) + '</select>') + fld('Status', '<select class="inp sm" id="jfS">' + optHtml([['', 'Semua'], ['Aktif', 'Aktif'], ['Nonaktif', 'Nonaktif']]) + '</select>') + '</div>' +
+    tbl('jadwal', cols, list, { size: 20, empty: 'Belum ada jadwal. Tambahkan atau upload dari Excel.' }) + '</div>';
+  const apply = () => {
+    const g = $('#jfG', el).value, h = $('#jfH', el).value, s = $('#jfS', el).value;
+    tblSet('jadwal', list.filter((x) => (!g || x.username_guru === g) && (!h || x.hari === h) && (!s || x.status === s)));
+  };
+  ['jfG', 'jfH', 'jfS'].forEach((i) => $('#' + i, el).addEventListener('change', apply));
+  tblDraw('jadwal');
+};
+async function jadwalForm(rec) {
+  const r = await refs();
+  if (!r.kelas.length || !r.mapel.length) { infoModal('Lengkapi data dulu', 'Tambahkan minimal satu kelas dan satu mata pelajaran pada menu <b>Kelas & Mapel</b> sebelum membuat jadwal.'); return; }
+  if (!r.guru.some((g) => g.status === 'Aktif')) { infoModal('Belum ada guru aktif', 'Tambahkan guru pada menu <b>Data Guru</b> terlebih dahulu.'); return; }
+  formModal({
+    title: rec ? 'Edit Jadwal' : 'Tambah Jadwal', submitText: rec ? 'Simpan Perubahan' : 'Tambah Jadwal', values: rec || { berlaku_mulai: today(), status: 'Aktif', hari: 'Senin' },
+    fields: [
+      { n: 'username_guru', l: 'Guru', t: 'select', req: true, full: true, opts: guruOpts(r.guru.filter((g) => g.status === 'Aktif' || (rec && g.username === rec.username_guru)), '- pilih guru -') },
+      { n: 'hari', l: 'Hari', t: 'select', opts: HARI7.map((h) => [h, h]) }, { n: 'jam_ke', l: 'Jam ke', ph: 'contoh: 1' },
+      { n: 'jam_mulai', l: 'Jam mulai', t: 'time', req: true }, { n: 'jam_selesai', l: 'Jam selesai', t: 'time', req: true },
+      { n: 'id_kelas', l: 'Kelas', t: 'select', req: true, opts: opts(r.kelas, 'id_kelas', 'nama_kelas', '- pilih kelas -') },
+      { n: 'id_mapel', l: 'Mata pelajaran', t: 'select', req: true, opts: opts(r.mapel, 'id_mapel', 'nama_mapel', '- pilih mapel -') },
+      { n: 'status', l: 'Status', t: 'select', opts: [['Aktif', 'Aktif'], ['Nonaktif', 'Nonaktif']] }, { n: 'berlaku_mulai', l: 'Berlaku mulai', t: 'date', help: 'Tidak dihitung tidak hadir sebelum tanggal ini.' }
+    ],
+    onSubmit: async (v) => { if (rec) v.id_jadwal = rec.id_jadwal; await api('saveJadwal', v); toast('Jadwal tersimpan.'); go('jadwal'); }
+  });
+}
+ACT.addJadwal = () => jadwalForm();
+ACT.editJadwal = (b) => jadwalForm(S.cache.jadwal.find((x) => x.id_jadwal === b.getAttribute('data-id')));
+ACT.delJadwal = async (b) => { if (!(await confirmBox('Hapus jadwal ini? Jadwal yang sudah punya presensi/jurnal tidak bisa dihapus (nonaktifkan saja).', { danger: true, ok: 'Hapus' }))) return; await call('deleteJadwal', { id_jadwal: b.getAttribute('data-id') }); toast('Jadwal dihapus.'); go('jadwal'); };
+ACT.tplJadwal = () => downloadTemplate('jadwal');
+ACT.uploadJadwal = () => uploadModal({
+  title: 'Upload Jadwal Guru', kind: 'jadwal', cols: [['guru', 'Guru'], ['hari', 'Hari'], ['jam_ke', 'Jam ke'], ['jam_mulai', 'Mulai'], ['jam_selesai', 'Selesai'], ['kelas', 'Kelas'], ['mapel', 'Mapel']],
+  help: 'Kolom: <b>Guru (username/NIP), Hari, Jam Ke, Jam Mulai, Jam Selesai, Kelas, Mata Pelajaran</b>. Kelas dan mata pelajaran yang belum ada dibuat otomatis. Jadwal bentrok atau duplikat dilewati.',
+  extra: '<div style="margin-bottom:12px"><label class="l">Mode</label><label style="display:block;margin-bottom:4px"><input type="radio" name="upm" data-upopt="mode" value="tambah" checked> Tambahkan ke jadwal yang sudah ada</label><label style="display:block"><input type="radio" name="upm" data-upopt="mode" value="ganti"> Ganti: nonaktifkan semua jadwal lama, lalu pakai file ini (riwayat presensi tetap aman)</label></div>',
+  send: (rows, ex) => api('uploadJadwal', { rows: rows, mode: ex.mode || 'tambah' }), resultTitle: 'Hasil Upload Jadwal',
+  resultLines: (r) => [['Ditambahkan', r.ditambah, '#16a34a'], ['Duplikat dilewati', r.dilewati, '#94a3b8'], ['Gagal', r.gagal, '#dc2626'], ['Kelas baru', r.kelas_baru, '#3b82f6'], ['Mapel baru', r.mapel_baru, '#3b82f6'], ['Jadwal lama dinonaktifkan', r.dinonaktifkan, '#f59e0b']],
+  done: () => { S.refs = null; go('jadwal'); }
+});
 
-            currentStudent.name = nameInput;
-            currentStudent.class = classInput;
+/* ============================ ADMIN: PENGATURAN ============================ */
+P.pengaturan = async (el) => {
+  const [s, libur] = await Promise.all([callQ('getSettings'), callQ('listLibur')]);
+  S.settings = s; S.sekolah = s.nama_sekolah; S.logo = s.logo || ''; S.cache.libur = libur;
+  const lc = [{ h: 'Tanggal', f: (x) => esc(hariOf(x.tanggal) + ', ' + fmtTgl(x.tanggal)), s: (x) => x.tanggal, c: 'nw' }, { h: 'Keterangan', k: 'keterangan' }, { h: 'Aksi', c: 'nw', f: (x) => '<button class="btn danger sm" data-act="delLibur" data-id="' + x.id_libur + '">' + ico('trash', 'sm') + '</button>' }];
+  el.innerHTML = pageHead('Pengaturan Sekolah', 'Titik lokasi, radius presensi, dan aturan waktu. Perubahan langsung berlaku untuk presensi berikutnya.') +
+    (s.lokasi_diatur ? '' : alertBox('warn', '<b>Titik lokasi sekolah belum diatur.</b> Isi koordinat lalu simpan. Cara termudah: berdiri di tengah sekolah, buka halaman ini di HP, lalu tekan "Gunakan lokasi saya".')) +
+    '<div class="grid2"><form class="card" data-form="lokasi"><div class="ch">Lokasi & radius presensi</div><div class="fg">' +
+    fieldHtml({ n: 'nama_sekolah', l: 'Nama sekolah', req: true, full: true }, s.nama_sekolah) + fieldHtml({ n: 'lat', l: 'Latitude', t: 'text', req: true }, s.lat) + fieldHtml({ n: 'lng', l: 'Longitude', t: 'text', req: true }, s.lng) +
+    '<div class="full"><button type="button" class="btn ghost sm" data-act="useLoc">' + ico('target', 'sm') + ' Gunakan lokasi saya</button> <a class="sm" target="_blank" rel="noopener" href="https://www.google.com/maps?q=' + s.lat + ',' + s.lng + '">Lihat titik di Google Maps \u2197</a><div class="help">Gunakan titik di tengah area sekolah. Tekan tombol saat Anda berada di sekolah agar koordinat akurat.</div></div>' +
+    fieldHtml({ n: 'radius_m', l: 'Radius presensi (meter)', t: 'number', min: 10, max: 5000, req: true, help: 'Guru harus berada dalam radius ini.' }, s.radius_m) + fieldHtml({ n: 'max_akurasi_m', l: 'Batas akurasi GPS (meter)', t: 'number', min: 5, max: 500, req: true, help: 'Presensi ditolak jika akurasi GPS lebih buruk dari ini.' }, s.max_akurasi_m) +
+    '</div><div style="margin-top:14px"><button class="btn" type="submit">Simpan Lokasi</button></div></form>' +
+    '<form class="card" data-form="waktu"><div class="ch">Aturan waktu & tahun ajaran</div><div class="fg">' +
+    fieldHtml({ n: 'menit_buka_sebelum', l: 'Presensi dibuka (menit sebelum jam mulai)', t: 'number', min: 0, max: 120, req: true }, s.menit_buka_sebelum) + fieldHtml({ n: 'batas_terlambat_menit', l: 'Terlambat setelah (menit dari jam mulai)', t: 'number', min: 0, max: 120, req: true }, s.batas_terlambat_menit) +
+    fieldHtml({ n: 'menit_kelas_kosong', l: 'Kelas dianggap kosong (menit setelah jam mulai)', t: 'number', min: 0, max: 120, req: true, help: 'Bila guru belum presensi sampai batas ini, kelasnya masuk daftar kelas kosong untuk guru piket.' }, s.menit_kelas_kosong) + fieldHtml({ n: 'tahun_ajaran', l: 'Tahun ajaran', req: true, ph: '2026/2027' }, s.tahun_ajaran) + fieldHtml({ n: 'semester', l: 'Semester', t: 'select', opts: [['Ganjil', 'Ganjil'], ['Genap', 'Genap']] }, s.semester) +
+    '</div><p class="help" style="margin-top:10px">Presensi ditutup saat jam pelajaran berakhir. Jadwal tanpa presensi dan tanpa izin yang disetujui dihitung <b>Tidak Hadir</b>.</p><div style="margin-top:10px"><button class="btn" type="submit">Simpan Aturan</button></div></form></div>' +
+    '<div class="card"><div class="ch">Logo sekolah</div><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">' + logoBox('width:76px;height:76px;border-radius:18px') +
+    '<div style="flex:1;min-width:220px"><p class="help" style="margin:0 0 10px">Logo tampil di menu samping dan halaman login. Gunakan gambar persegi atau mendatar; PNG berlatar transparan paling rapi. Gambar diperkecil otomatis dan tersimpan di Google Sheet.</p>' +
+    '<div class="acts"><button class="btn" type="button" data-act="pickLogo">' + ico('upload', 'sm') + ' ' + (S.logo ? 'Ganti Logo' : 'Pilih Gambar Logo') + '</button>' + (S.logo ? '<button class="btn danger" type="button" data-act="delLogo">' + ico('trash', 'sm') + ' Hapus Logo</button>' : '') + '</div>' +
+    '<input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" data-chg="logoPicked" hidden></div></div></div>' +
+    '<div class="card"><div class="ch">Hari libur (tidak dihitung tidak hadir)</div><form class="filters" data-form="libur" style="margin-bottom:14px">' + fld('Tanggal', '<input class="inp" type="date" name="tanggal" required>') + fld('Sampai (opsional)', '<input class="inp" type="date" name="tanggal_selesai">') + fld('Keterangan', '<input class="inp" name="keterangan" placeholder="contoh: Libur Natal">') + '<div class="btnrow"><button class="btn" type="submit">' + ico('plus', 'sm') + ' Tambah</button></div></form>' +
+    tbl('libur', lc, libur, { size: 10, empty: 'Belum ada hari libur terdaftar.' }) + '</div>';
+  tblDraw('libur');
+};
+async function saveSettingsForm(form, label) {
+  const d = {};
+  $$('input,select', form).forEach((i) => { if (i.name) d[i.name] = i.value; });
+  const r = await call('saveSettings', d);
+  S.settings = r; S.sekolah = r.nama_sekolah; toast(label + ' tersimpan.');
+  go('pengaturan');
+}
+FORMS.lokasi = (f) => saveSettingsForm(f, 'Lokasi sekolah').catch((e) => toast(e.message, 'err'));
+FORMS.waktu = (f) => saveSettingsForm(f, 'Aturan waktu').catch((e) => toast(e.message, 'err'));
+FORMS.libur = async (f) => {
+  const d = {}; $$('input', f).forEach((i) => { d[i.name] = i.value; });
+  try { const r = await call('saveLibur', d); toast(r.ditambah + ' tanggal libur ditambahkan.'); go('pengaturan'); } catch (e) { toast(e.message, 'err'); }
+};
+ACT.delLibur = async (b) => { await call('deleteLibur', { id_libur: b.getAttribute('data-id') }); toast('Hari libur dihapus.'); go('pengaturan'); };
+ACT.pickLogo = () => { const f = $('#logoFile'); if (f) f.click(); };
+ACT.logoPicked = async (inp) => {
+  const file = inp.files && inp.files[0];
+  if (!file) return;
+  busy(1);
+  try {
+    const data = await compressLogo(file);
+    const r = await api('saveSettings', { logo: data });
+    S.logo = r.logo || ''; refreshLogo(); toast('Logo sekolah tersimpan.'); go('pengaturan');
+  } finally { busy(-1); inp.value = ''; }
+};
+ACT.delLogo = async () => {
+  if (!(await confirmBox('Hapus logo sekolah dan kembali ke ikon bawaan?', { danger: true, ok: 'Hapus' }))) return;
+  const r = await call('saveSettings', { logo: '' });
+  S.logo = r.logo || ''; refreshLogo(); toast('Logo dihapus.'); go('pengaturan');
+};
+ACT.useLoc = (b) => {
+  const form = b.closest('form');
+  const fill = (lat, lng, acc) => { form.elements.lat.value = lat.toFixed(6); form.elements.lng.value = lng.toFixed(6); toast('Lokasi terisi' + (acc ? ' (akurasi \u00b1' + Math.round(acc) + ' m)' : '') + '. Tekan "Simpan Lokasi" untuk menyimpan.'); };
+  if (IS_PREVIEW) { fill(-6.175392, 106.827153, 8); return; }
+  if (!navigator.geolocation) { toast('Peramban ini tidak mendukung GPS.', 'err'); return; }
+  busy(1);
+  navigator.geolocation.getCurrentPosition((p) => { busy(-1); fill(p.coords.latitude, p.coords.longitude, p.coords.accuracy); }, (e) => { busy(-1); toast(e.code === 1 ? 'Izin lokasi ditolak. Aktifkan izin lokasi untuk situs ini.' : 'Lokasi tidak tersedia. Nyalakan GPS lalu coba lagi.', 'err'); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+};
 
-            document.getElementById('display-student-info').innerText = ${currentStudent.name} (${currentStudent.class});
-            
-            // Acak Soal dan Opsi Pilihan
-            activeQuizData = questionsDatabase.map((q) => {
-                let correctText = q.options[q.answer];
-                let shuffledOpts = shuffle([...q.options]);
-                let newAnswerIndex = shuffledOpts.indexOf(correctText);
-                return {
-                    q: q.q,
-                    options: shuffledOpts,
-                    correctIndex: newAnswerIndex
-                };
-            });
+/* ============================ ADMIN: REKAP PRESENSI ============================ */
+P.rekap = async (el) => {
+  const r = await refs();
+  const t = today();
+  el.innerHTML = pageHead('Rekap Presensi', 'Detail kehadiran per jadwal. <b>Tidak Hadir</b> dihitung otomatis dari jadwal yang sudah lewat tanpa presensi dan tanpa izin disetujui. Gunakan <b>Koreksi</b> bila guru lupa presensi.') +
+    '<div class="card"><form class="filters" data-form="rekap">' + fld('Dari', dateIn('from', monthStart(t))) + fld('Sampai', dateIn('to', t)) + fld('Guru', selIn('username', guruOpts(r.guru, 'Semua guru'), '')) +
+    fld('Status', selIn('status', [['semua', 'Semua status'], ['Hadir', 'Hadir'], ['Terlambat', 'Terlambat'], ['Izin', 'Izin'], ['Tidak Hadir', 'Tidak Hadir']], 'semua')) + '<div class="btnrow"><button class="btn" type="submit">Tampilkan</button></div></form></div><div id="rkOut"></div>';
+  FORMS.rekap = async (f) => {
+    const q = {}; $$('input,select', f).forEach((i) => { q[i.name] = i.value; });
+    try {
+      const d = await call('laporan', q);
+      const rows = d.rows.map((x, i) => Object.assign(x, { _i: i }));
+      S.cache.rekap = rows;
+      const cols = [
+        { h: 'Tanggal', f: (x) => '<b>' + esc(x.hari) + '</b><div class="muted sm">' + fmtTgl(x.tanggal) + '</div>', s: (x) => x.tanggal + ' ' + x.hari, c: 'nw' },
+        { h: 'Guru', f: guruTd, s: (x) => x.nama_guru + ' ' + x.nip }, { h: 'Kelas', k: 'kelas', c: 'nw' }, { h: 'Mapel', k: 'mapel' },
+        { h: 'Waktu', f: waktuTd, c: 'nw' },
+        { h: 'Status', f: (x) => stChip(x.status), k: 'status', c: 'nw' },
+        { h: 'Presensi', f: (x) => x.jam_presensi ? esc(cut5(x.jam_presensi)) + (x.jarak_m ? '<div class="muted sm">' + esc(x.jarak_m) + ' m</div>' : '') : '<span class="muted">-</span>', c: 'nw' },
+        { h: 'Jurnal', f: (x) => jrChip(x.jurnal), c: 'nw' },
+        { h: 'Pengganti', f: (x) => x.pengganti ? esc(x.pengganti) : '<span class="muted">-</span>', k: 'pengganti' },
+        { h: 'Keterangan', f: (x) => '<div class="clip">' + esc(x.keterangan || '') + '</div>', k: 'keterangan' },
+        { h: 'Aksi', c: 'nw', f: (x) => '<div class="acts"><button class="btn ghost sm" data-act="koreksi" data-i="' + x._i + '">Koreksi</button>' + (x.id_presensi ? '<button class="btn danger sm" data-act="delPres" data-i="' + x._i + '" aria-label="Hapus presensi">' + ico('trash', 'sm') + '</button>' : '') + '</div>' }
+      ];
+      const T = d.total;
+      $('#rkOut', el).innerHTML = '<div class="stats">' + stat('Total jadwal', T.total, '#0f766e') + stat('Hadir', T.hadir, '#16a34a') + stat('Terlambat', T.terlambat, '#f59e0b') + stat('Izin', T.izin, '#3b82f6') + stat('Tidak hadir', T.tidak_hadir, '#dc2626') + stat('% Kehadiran', T.persen + '%', '#14b8a6') + '</div><div class="card">' + tbl('rekap', cols, rows, { size: 20, empty: 'Tidak ada data pada filter ini.' }) + '</div>';
+      tblDraw('rekap');
+    } catch (e) { toast(e.message, 'err'); }
+  };
+  FORMS.rekap($('form', el));
+};
+ACT.koreksi = (b) => {
+  const x = S.cache.rekap[+b.getAttribute('data-i')];
+  if (!x) return;
+  formModal({
+    title: 'Koreksi Presensi', submitText: 'Simpan Koreksi',
+    intro: '<b>' + esc(x.nama_guru) + '</b> \u00b7 ' + esc(x.kelas) + ' \u00b7 ' + esc(x.mapel) + '<br>' + esc(fmtTglHari(x.tanggal)) + ' \u00b7 ' + esc(x.jam_mulai) + '\u2013' + esc(x.jam_selesai) + '<br>Status sekarang: ' + stChip(x.status),
+    fields: [{ n: 'status', l: 'Ubah status menjadi', t: 'select', opts: [['Hadir', 'Hadir'], ['Terlambat', 'Terlambat']], full: true, v: 'Hadir' }, { n: 'keterangan', l: 'Alasan koreksi', t: 'textarea', full: true, ph: 'contoh: Guru lupa presensi, hadir sesuai konfirmasi piket' }],
+    onSubmit: async (v) => { await api('koreksiPresensi', { tanggal: x.tanggal, id_jadwal: x.id_jadwal, status: v.status, keterangan: v.keterangan }); toast('Koreksi tersimpan.'); FORMS.rekap($('form[data-form="rekap"]')); }
+  });
+};
+ACT.delPres = async (b) => {
+  const x = S.cache.rekap[+b.getAttribute('data-i')];
+  if (!x || !(await confirmBox('Hapus data presensi <b>' + esc(x.nama_guru) + '</b> pada ' + esc(fmtTgl(x.tanggal)) + '? Jadwal ini akan dihitung Tidak Hadir bila sudah lewat.', { danger: true, ok: 'Hapus' }))) return;
+  await call('deletePresensi', { id_presensi: x.id_presensi }); toast('Presensi dihapus.'); FORMS.rekap($('form[data-form="rekap"]'));
+};
 
-            activeQuizData = shuffle(activeQuizData);
+/* ============================ IZIN (ADMIN & GURU) ============================ */
+function izinCols(admin) {
+  return [
+    { h: 'Tanggal', f: (x) => esc(fmtTgl(x.tgl_mulai)) + (x.tgl_selesai !== x.tgl_mulai ? ' \u2013 ' + esc(fmtTgl(x.tgl_selesai)) : ''), s: (x) => x.tgl_mulai + ' ' + x.tgl_selesai, c: 'nw' }
+  ].concat(admin ? [{ h: 'Guru', f: guruTd, s: (x) => x.nama_guru }] : []).concat([
+    { h: 'Jenis', k: 'jenis', c: 'nw' }, { h: 'Keterangan', f: (x) => '<div class="clip">' + esc(x.keterangan) + '</div>', k: 'keterangan' },
+    { h: 'Status', f: (x) => stChip(x.status) + (admin ? '<div class="muted sm">oleh ' + esc(x.diinput_oleh) + '</div>' : ''), k: 'status', c: 'nw' },
+    { h: 'Aksi', c: 'nw', f: (x) => admin
+      ? '<div class="acts">' + (x.status !== 'Disetujui' ? '<button class="btn sm" data-act="putusIzin" data-id="' + x.id_izin + '" data-k="Disetujui">Setujui</button>' : '') + (x.status !== 'Ditolak' ? '<button class="btn warn sm" data-act="putusIzin" data-id="' + x.id_izin + '" data-k="Ditolak">Tolak</button>' : '') + '<button class="btn danger sm" data-act="delIzin" data-id="' + x.id_izin + '" aria-label="Hapus">' + ico('trash', 'sm') + '</button></div>'
+      : (x.status === 'Menunggu' ? '<button class="btn danger sm" data-act="delIzin" data-id="' + x.id_izin + '">Batalkan</button>' : '<span class="muted">-</span>') }
+  ]);
+}
+P.izin = async (el) => {
+  const [r, list] = await Promise.all([refs(), callQ('listIzin', {})]);
+  S.cache.izin = list;
+  el.innerHTML = pageHead('Izin Guru', 'Setujui atau tolak pengajuan izin. Izin yang disetujui otomatis tercatat sebagai <b>Izin</b> pada laporan dan menutup presensi di hari tersebut.', '<button class="btn" data-act="addIzinAdmin">' + ico('plus', 'sm') + ' Input Izin Guru</button>') +
+    '<div class="card"><div class="filters" style="margin-bottom:12px">' + fld('Status', '<select class="inp sm" id="izfS">' + optHtml([['', 'Semua'], ['Menunggu', 'Menunggu'], ['Disetujui', 'Disetujui'], ['Ditolak', 'Ditolak']], list.some((x) => x.status === 'Menunggu') ? 'Menunggu' : '') + '</select>') + '</div>' + tbl('izin', izinCols(true), list, { size: 15, empty: 'Belum ada pengajuan izin.' }) + '</div>';
+  const apply = () => { const s = $('#izfS', el).value; tblSet('izin', list.filter((x) => !s || x.status === s)); };
+  $('#izfS', el).addEventListener('change', apply); apply();
+};
+ACT.putusIzin = async (b) => {
+  const k = b.getAttribute('data-k');
+  await call('putusIzin', { id_izin: b.getAttribute('data-id'), keputusan: k });
+  toast('Izin ' + k.toLowerCase() + '.'); go(S.page);
+};
+ACT.delIzin = async (b) => {
+  if (!(await confirmBox('Hapus/batalkan pengajuan izin ini?', { danger: true, ok: 'Ya, hapus' }))) return;
+  await call('deleteIzin', { id_izin: b.getAttribute('data-id') }); toast('Pengajuan izin dihapus.'); go(S.page);
+};
+function izinFields(admin, r) {
+  return (admin ? [{ n: 'username_guru', l: 'Guru', t: 'select', req: true, full: true, opts: guruOpts(r.guru.filter((g) => g.status === 'Aktif'), '- pilih guru -') }] : []).concat([
+    { n: 'tgl_mulai', l: 'Tanggal mulai', t: 'date', req: true, v: today() }, { n: 'tgl_selesai', l: 'Tanggal selesai', t: 'date', req: true, v: today() },
+    { n: 'jenis', l: 'Jenis izin', t: 'select', opts: JENIS_IZIN.map((j) => [j, j]), full: true }, { n: 'keterangan', l: 'Keterangan', t: 'textarea', req: true, full: true, ph: 'Jelaskan alasan izin' }]);
+}
+ACT.addIzinAdmin = async () => {
+  const r = await refs();
+  formModal({ title: 'Input Izin Guru', intro: 'Izin yang diinput admin langsung berstatus <b>Disetujui</b>.', fields: izinFields(true, r), submitText: 'Simpan Izin', onSubmit: async (v) => { await api('inputIzin', v); toast('Izin tersimpan.'); go('izin'); } });
+};
 
-            // Render Soal ke Halaman
-            const container = document.getElementById('questions-container');
-            container.innerHTML = '';
-
-            activeQuizData.forEach((item, index) => {
-                const card = document.createElement('div');
-                card.className = 'question-card';
-
-                const qTitle = document.createElement('div');
-                qTitle.className = 'question-text';
-                qTitle.innerHTML = ${index + 1}. ${item.q};
-                card.appendChild(qTitle);
-
-                const optList = document.createElement('ul');
-                optList.className = 'options-list';
-
-                item.options.forEach((optText, optIdx) => {
-                    const li = document.createElement('li');
-                    li.className = 'option-item';
-
-                    const label = document.createElement('label');
-                    label.className = 'option-label';
-
-                    const radio = document.createElement('input');
-                    radio.type = 'radio';
-                    radio.name = q_${index};
-                    radio.value = optIdx;
-
-                    label.appendChild(radio);
-                    label.appendChild(document.createTextNode(` ${String.fromCharCode(65 + optIdx)}. ${optText}`));
-                    li.appendChild(label);
-                    optList.appendChild(li);
-                });
-
-                card.appendChild(optList);
-                container.appendChild(card);
-            });
-
-            document.getElementById('identity-section').style.display = 'none';
-            document.getElementById('quiz-section').style.display = 'block';
-            isQuizActive = true;
-            window.scrollTo(0, 0);
-        }
-
-        function submitQuiz() {
-            let correctCount = 0;
-            const total = activeQuizData.length;
-
-            activeQuizData.forEach((item, index) => {
-                const selected = document.querySelector(input[name="q_${index}"]:checked);
-                if (selected && parseInt(selected.value) === item.correctIndex) {
-                    correctCount++;
-                }
-            });
-
-            const score = Math.round((correctCount / total) * 100);
-
-            // Simpan Otomatis ke Rekap Guru
-            saveResultToRecap(currentStudent.name, currentStudent.class, score, correctCount, tabSwitchCount);
-
-            // Tampilkan Nilai Siswa
-            document.getElementById('quiz-section').style.display = 'none';
-            document.getElementById('result-section').style.display = 'block';
-            document.getElementById('final-score').innerText = score;
-            document.getElementById('correct-answers').innerText = correctCount;
-            
-            isQuizActive = false;
-            window.scrollTo(0, 0);
-        }
-
-        // --- SISTEM REKAP NILAI & STORAGE ---
-        function saveResultToRecap(name, studentClass, score, correct, violations) {
-            let recap = JSON.parse(localStorage.getItem('english_quiz_recap') || '[]');
-            const now = new Date();
-            const timeStr = ${now.toLocaleDateString('id-ID')} ${now.toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'})};
-
-            recap.push({
-                time: timeStr,
-                name: name,
-                class: studentClass,
-                score: score,
-                correct: correct,
-                violations: violations
-            });
-
-            localStorage.setItem('english_quiz_recap', JSON.stringify(recap));
-        }
-
-        function accessTeacherPanel() {
-            const password = prompt("Masukkan Password Guru untuk membuka Rekap Nilai:");
-            if (password === "guru123" || password === "admin") {
-                renderRecapTable();
-                document.getElementById('recap-table-container').style.display = 'block';
-            } else if (password !== null) {
-                alert("Password salah! Akses ditolak.");
-            }
-        }
-
-        function renderRecapTable() {
-            let recap = JSON.parse(localStorage.getItem('english_quiz_recap') || '[]');
-            const tbody = document.getElementById('recap-tbody');
-            tbody.innerHTML = '';
-
-            if (recap.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Belum ada data rekap nilai.</td></tr>';
-                return;
-            }
-
-            recap.forEach((item, index) => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${index + 1}</td>
-                    <td>${item.time}</td>
-                    <td><strong>${item.name}</strong></td>
-                    <td>${item.class}</td>
-                    <td><strong style="color:#15803d;">${item.score}</strong></td>
-                    <td>${item.correct} / 50</td>
-                    <td><span style="color:${item.violations > 0 ? '#dc2626' : '#16a34a'};">${item.violations} kali</span></td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function exportToCSV() {
-            let recap = JSON.parse(localStorage.getItem('english_quiz_recap') || '[]');
-            if (recap.length === 0) {
-                alert("Tidak ada data untuk diunduh!");
-                return;
-            }
-
-            let csvContent = "data:text/csv;charset=utf-8,No,Waktu,Nama Siswa,Kelas,Nilai,Benar,Pelanggaran Pindah Tab\n";
-            recap.forEach((item, index) => {
-                csvContent += "${index + 1}","${item.time}","${item.name}","${item.class}","${item.score}","${item.correct}","${item.violations}"\n;
-            });
-
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", Rekap_Nilai_Inggris_XI_${new Date().toISOString().slice(0,10)}.csv);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-
-        function downloadIndividualResult() {
-            const score = document.getElementById('final-score').innerText;
-            const correct = document.getElementById('correct-answers').innerText;
-            let csvContent = "data:text/csv;charset=utf-8,Nama,Kelas,Nilai,Benar,Pelanggaran Pindah Tab\n";
-            csvContent += "${currentStudent.name}","${currentStudent.class}","${score}","${correct}","${tabSwitchCount}"\n;
-
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", Hasil_Ujian_${currentStudent.name.replace(/\s+/g, '_')}.csv);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-
-        function clearRecapData() {
-            if (confirm("Apakah Anda yakin ingin menghapus SELURUH rekap nilai siswa yang tersimpan di browser ini?")) {
-                localStorage.removeItem('english_quiz_recap');
-                renderRecapTable();
-                alert("Data rekap berhasil dibersihkan.");
-            }
-        }
-    </script>
-</body>
-</html>
+/* ============================ JURNAL (ADMIN & GURU) ============================ */
+function jurnalSiswa(x) { return (x.siswa_hadir !== '' || x.siswa_sakit !== '' || x.siswa_izin !== '' || x.siswa_alpa !== '') ? 'H' + (x.siswa_hadir || 0) + ' S' + (x.siswa_sakit || 0) + ' I' + (x.siswa_izin || 0) + ' A' + (x.siswa_alpa || 0) : '-'; }
+function jurnalCols(admin, withAct) {
+  return [
+    { h: 'Tanggal', f: (x) => '<b>' + esc(x.hari) + '</b><div class="muted sm">' + fmtTgl(x.tanggal) + '</div>', s: (x) => x.tanggal + ' ' + x.hari, c: 'nw' }
+  ].concat(admin ? [{ h: 'Guru', f: (x) => '<b>' + esc(x.nama_guru) + '</b>', s: (x) => x.nama_guru }] : []).concat([
+    { h: 'Kelas / Mapel', f: (x) => esc(x.kelas) + '<div class="muted sm">' + esc(x.mapel) + ' \u00b7 jam ke-' + esc(x.jam_ke) + '</div>' + (x.id_pengganti ? '<div class="sm" style="color:#7c3aed;font-weight:700">Pengganti dari ' + esc(x.guru_asli) + '</div>' : ''), s: (x) => x.kelas + ' ' + x.mapel + ' ' + (x.guru_asli || '') },
+    { h: 'Materi', f: (x) => '<div class="clip">' + esc(x.materi) + '</div>', k: 'materi' },
+    { h: 'Siswa', f: (x) => esc(jurnalSiswa(x)), c: 'nw' }
+  ]).concat(withAct ? [{ h: 'Aksi', c: 'nw', f: (x) => '<div class="acts"><button class="btn ghost sm" data-act="lihatJurnal" data-id="' + x.id_jurnal + '">' + ico('eye', 'sm') + ' Lihat</button>' + (admin ? '<button class="btn danger sm" data-act="delJurnal" data-id="' + x.id_jurnal + '" aria-label="Hapus">' + ico('trash', 'sm') + '</button>' : '<button class="btn ghost sm" data-act="editJurnal" data-id="' + x.id_jurnal + '">' + ico('edit', 'sm') + ' Ubah</button>') + '</div>' }] : []);
+}
+const JURNAL_EXPORT = (admin) => [
+  { h: 'Tanggal', k: 'tanggal' }, { h: 'Hari', k: 'hari' }].concat(admin ? [{ h: 'Nama Guru', k: 'nama_guru' }] : []).concat([
+  { h: 'Kelas', k: 'kelas' }, { h: 'Mata Pelajaran', k: 'mapel' }, { h: 'Jam Ke', k: 'jam_ke' }, { h: 'Waktu', f: (x) => x.jam_mulai + '-' + x.jam_selesai },
+  { h: 'Materi', k: 'materi' }, { h: 'Kegiatan', k: 'kegiatan' }, { h: 'Hadir', k: 'siswa_hadir', num: true }, { h: 'Sakit', k: 'siswa_sakit', num: true }, { h: 'Izin', k: 'siswa_izin', num: true }, { h: 'Alpa', k: 'siswa_alpa', num: true }, { h: 'Penggantian', f: (x) => x.id_pengganti ? 'Pengganti dari ' + x.guru_asli : '' }, { h: 'Catatan', k: 'catatan' }]);
+async function jurnalPage(el, admin) {
+  const r = admin ? await refs() : null;
+  const kel = admin ? r.kelas : null, map = admin ? r.mapel : null;
+  const t = today();
+  el.innerHTML = pageHead(admin ? 'Jurnal Kelas' : 'Jurnal Saya', admin ? 'Jurnal pembelajaran yang diisi guru setelah presensi. Dapat diunduh dalam Excel atau PDF.' : 'Isi jurnal setelah presensi pada setiap kelas. Jurnal yang belum diisi tampil di bawah.') +
+    (admin ? '' : '<div id="jtOut"></div>') +
+    '<div class="card"><form class="filters" data-form="jurnal">' + fld('Dari', dateIn('from', addDaysStr(t, -29))) + fld('Sampai', dateIn('to', t)) +
+    (admin ? fld('Guru', selIn('username', guruOpts(r.guru, 'Semua guru'), '')) + fld('Kelas', selIn('id_kelas', opts(kel, 'id_kelas', 'nama_kelas', 'Semua kelas'), '')) + fld('Mata pelajaran', selIn('id_mapel', opts(map, 'id_mapel', 'nama_mapel', 'Semua mapel'), '')) : '') +
+    '<div class="btnrow"><button class="btn" type="submit">Tampilkan</button></div></form></div><div id="jrOut"></div>';
+  const load = async (f) => {
+    const q = {}; $$('input,select', f).forEach((i) => { q[i.name] = i.value; });
+    try {
+      const d = await call('listJurnal', q);
+      S.cache.jurnal = d.rows; S.cache.jurnalQ = d;
+      $('#jrOut', el).innerHTML = '<div class="card"><div class="ch">' + d.rows.length + ' jurnal \u00b7 ' + esc(fmtTgl(d.from)) + ' s/d ' + esc(fmtTgl(d.to)) + '<span class="acts"><button class="btn ghost sm" data-act="expJurnal" data-fmt="xlsx">' + ico('download', 'sm') + ' Excel</button><button class="btn ghost sm" data-act="expJurnal" data-fmt="pdf">' + ico('file', 'sm') + ' PDF</button></span></div>' + tbl('jurnal', jurnalCols(admin, true), d.rows, { size: 15, empty: 'Belum 
